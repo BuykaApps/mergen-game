@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Бяцхан мэргэн</title>
-<meta name="claude:search" content="Бяцхан мэргэн is a learning game for young children in Mongolian. Kids browse the 35-letter Mongolian Cyrillic alphabet with picture words, play letter quizzes, read simple words by matching pictures and building words from letter tiles, and practise counting, addition and subtraction within 10. It looks like a bright illustrated steppe with a lamb mascot and earns stars, like an early-reading and math primer app.">
+<meta name="claude:search" content="Бяцхан мэргэн is a learning game for young children in Mongolian. Kids browse the 35-letter Mongolian Cyrillic alphabet and a picture word bank split into syllables, play letter quizzes, read words syllable by syllable, build words from letter and syllable tiles, and practise counting, comparing, number order, addition and subtraction within 10 or 20. It looks like a bright illustrated steppe with a lamb mascot and earns stars, like an early-reading and math primer app.">
 <meta name="theme-color" content="#2f7de1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -114,6 +114,24 @@ main{max-width:1100px;margin:0 auto;padding:8px max(16px,3vw) 34vh}
 .row button{background:var(--sun);color:#3a2600;font-size:20px;min-height:58px;padding:0 26px}
 .row button.alt{background:var(--soft);color:var(--cink)}
 .note{font-size:14px;font-weight:700;opacity:.75;margin:14px 0 0}
+.opts.f2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.syl{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:clamp(34px,6vw,54px);font-weight:900;flex-basis:100%}
+.syl span{background:var(--card);border-radius:14px;padding:0 12px}
+.syl span.gap{color:var(--red);border:3px dashed var(--red);min-width:80px;text-align:center}
+.syl span.ok{color:var(--ok)}
+.syl i{font-style:normal;opacity:.4}
+.tile.w,.slot.w{width:auto;min-width:84px;padding:0 14px}
+.seq{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.seq b{width:clamp(52px,12vw,76px);height:80px;border-radius:16px;background:var(--card);display:grid;place-items:center;font-size:clamp(30px,6vw,42px)}
+.seq b.q{color:var(--red);border:3px dashed var(--red)}
+.gh{margin:6px 0 -4px;font-size:22px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.words button{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--soft);font-size:19px;padding:6px}
+.words .emo{font-size:48px}
+.words button.hop{animation:hop .6s}
+.lv{display:flex;gap:8px}.card .lv button{flex:1;min-height:44px;font-size:16px;justify-content:center}.card .lv button.on{background:var(--sun);color:#3a2600}
+.card.mix{background:var(--sun);color:#3a2600}.card.mix button{background:#fff8e1;color:#3a2600}
+.opt .grp{max-width:100%}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @keyframes hop{30%{transform:translateY(-18px) rotate(-6deg)}60%{transform:translateY(0)}}
 @media(max-width:560px){.opts.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:1fr;text-align:center}.hero .lamb{width:80px}}
@@ -138,10 +156,19 @@ main{max-width:1100px;margin:0 auto;padding:8px max(16px,3vw) 34vh}
 {
 const A=[['А','Алим','🍎'],['Б','Баавгай','🐻'],['В','Вагон','🚃'],['Г','Гахай','🐖'],['Д','Дугуй','🚲'],['Е','Есөн','9️⃣'],['Ё','Ёотон','🍬'],['Ж','Жираф','🦒'],['З','Заан','🐘'],['И','Ирвэс','🐆'],['Й','Йогурт','🥛'],['К','Компьютер','💻'],['Л','Лууван','🥕'],['М','Муур','🐈'],['Н','Нар','☀️'],['О','Од','⭐'],['Ө','Өндөг','🥚'],['П','Панда','🐼'],['Р','Робот','🤖'],['С','Сар','🌙'],['Т','Тэмээ','🐫'],['У','Ус','💧'],['Ү','Үхэр','🐄'],['Ф','Футбол','⚽'],['Х','Хонь','🐑'],['Ц','Цэцэг','🌸'],['Ч','Чоно','🐺'],['Ш','Шувуу','🐦'],['Щ','Щётка','🪥'],['Ъ','Явъя','🚶'],['Ь','Морь','🐎'],['Ы','Номын','📚'],['Э','Ээж','👩'],['Ю','Юпитер','🪐'],['Я','Ямаа','🐐']];
 const STARTS=A.map((a,i)=>i).filter(i=>!'ЪЬЫ'.includes(A[i][0]));
-const W=[['УС','💧'],['НАР','☀️'],['САР','🌙'],['ОД','⭐'],['МОД','🌳'],['НОМ','📚'],['ГЭР','🏠'],['ГАР','✋'],['ЭЭЖ','👩'],['ААВ','👨'],['СҮҮ','🥛'],['ХӨЛ','🦶'],['МУУР','🐈'],['ХОНЬ','🐑'],['МОРЬ','🐎'],['ЗААН','🐘'],['АЛИМ','🍎'],['ЧОНО','🐺'],['ТАЛХ','🍞'],['НОХОЙ','🐕'],['ЗАГАС','🐟'],['ТЭМЭЭ','🐫'],['ШУВУУ','🐦'],['ЦЭЦЭГ','🌸'],['ӨНДӨГ','🥚'],['ҮХЭР','🐄'],['ЯМАА','🐐'],['ГАХАЙ','🐖'],['ДУГУЙ','🚲'],['АЯГА','☕'],['ГУТАЛ','👞'],['ЧИХЭР','🍬'],['ЛУУВАН','🥕'],['МАЛГАЙ','🧢']];
+const GROUPS={
+'Амьтан':'МУУР 🐈,НО-ХОЙ 🐕,ХОНЬ 🐑,МОРЬ 🐎,Ү-ХЭР 🐄,ТЭ-МЭЭ 🐫,Я-МАА 🐐,ГА-ХАЙ 🐖,ЗААН 🐘,ЧО-НО 🐺,ШУ-ВУУ 🐦,ЗА-ГАС 🐟,БААВ-ГАЙ 🐻,ТА-ХИА 🐔,ТУУ-ЛАЙ 🐰,Ү-НЭГ 🦊,ХУЛ-ГА-НА 🐭,МЭЛ-ХИЙ 🐢,ЭР-ВЭЭ-ХЭЙ 🦋,ЗӨ-ГИЙ 🐝,АР-СЛАН 🦁,ПАН-ДА 🐼,САР-МАГ-ЧИН 🐒,ЛУУ 🐉,ЖИ-РАФ 🦒',
+'Хоол':'А-ЛИМ 🍎,ТАЛХ 🍞,СҮҮ 🥛,ЧИ-ХЭР 🍬,ЛУУ-ВАН 🥕,ӨН-ДӨГ 🥚,БА-НА-НА 🍌,ЛИЙР 🍐,ТАР-ВАС 🍉,ЗАЙР-МАГ 🍦,ТӨМС 🥔,БЯС-ЛАГ 🧀,БУУЗ 🥟,ЦАЙ 🍵,МАХ 🍖,БЯ-ЛУУ 🎂,ПО-МИ-ДОР 🍅',
+'Гэр, эд зүйл':'ГЭР 🏠,НОМ 📚,А-Я-ГА ☕,ХАЛ-БА-ГА 🥄,ГУ-ТАЛ 👞,МАЛ-ГАЙ 🧢,ЦҮНХ 👜,ЦАГ ⏰,ТҮЛ-ХҮҮР 🔑,ХААЛ-ГА 🚪,САН-ДАЛ 🪑,ХА-РАН-ДАА ✏️,БӨМ-БӨГ ⚽,БӨМ-БӨ-ЛӨГ 🎈,ХАЙЧ ✂️,У-ТАС 📱,ДЭН-ЛЭЭ 💡,ДУ-ГУЙ 🚲,МА-ШИН 🚗,ОН-ГОЦ ✈️,ЗАВЬ ⛵,АВ-ТО-БУС 🚌',
+'Байгаль':'НАР ☀️,САР 🌙,ОД ⭐,МОД 🌳,УС 💧,ЦАС ❄️,ЦЭ-ЦЭГ 🌸,ГАЛ 🔥,ҮҮЛ ☁️,БО-РОО 🌧️,СО-ЛОН-ГО 🌈,УУЛ ⛰️,НАВЧ 🍁',
+'Бие, гэр бүл':'ГАР ✋,ХӨЛ 🦶,НҮД 👁️,ЧИХ 👂,ХА-МАР 👃,АМ 👄,ЭЭЖ 👩,ААВ 👨,Э-МЭЭ 👵,Ө-ВӨӨ 👴,ХҮҮ-ХЭД 🧒,ДҮҮ 👶'};
+const W=[],WG=[];
+for(const g in GROUPS)GROUPS[g].split(',').forEach(x=>{const[s,e]=x.split(' ');WG.push([g,W.length]);W.push([s.replace(/-/g,''),e,s.split('-')])});
+const MULTI=W.map((w,i)=>i).filter(i=>W[i][2].length>1);
 const THINGS=['🍎','⭐','🐑','🎈','🐟','🌸','🐥','🍓'];
 const PRAISE=['Гайхалтай!','Сайн байна!','Мундаг!','Зөв байна!','Ёстой гоё!'];
-const MODES={abc:'Цагаан толгой',let:'Үсэг таних',rp:'Зураг ба үг',rb:'Үг бүтээх',cnt:'Тоолох',add:'Нэмэх',sub:'Хасах'};
+const MODES={abc:'Цагаан толгой',let:'Үсэг таних',words:'Үгийн сан',rd:'Үг унших',rp:'Зураг ба үг',sc:'Үе тоолох',sy:'Үе нийлүүлэх',sm:'Дутуу үе',rb:'Үсгээр үг бүтээх',cnt:'Тоолох',add:'Нэмэх',sub:'Хасах',cmp:'Аль нь их вэ?',seq:'Тооны дараалал',mix:'Холимог сорил'};
+const MIX=['let','rd','rp','sc','sy','sm','rb','cnt','add','sub','cmp','seq'];
 const N=10;
 const $=id=>document.getElementById(id);
 const app=$('app');
@@ -149,17 +176,19 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const shuf=x=>{x=x.slice();for(let i=x.length-1;i>0;i--){const j=rnd(0,i);[x[i],x[j]]=[x[j],x[i]]}return x};
 const pick=x=>x[rnd(0,x.length-1)];
 const cap=w=>w[0]+w.slice(1).toLowerCase();
+const capS=s=>s.map((x,i)=>i?x.toLowerCase():cap(x));
 let S;
 
 function load(){try{return JSON.parse(localStorage.getItem('bm-progress'))||{s:0,m:{}}}catch(e){return{s:0,m:{}}}}
 function save(){try{localStorage.setItem('bm-progress',JSON.stringify(S.p))}catch(e){}}
 const mastered=()=>Object.values(S.p.m).filter(v=>v>=2).length;
+const LV=()=>S.p.lv===20?20:10;
 
 let ac;
 function tone(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;(ok?[523,659,784]:[220,180]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.1);g.gain.exponentialRampToValueAtTime(.2,t+i*.1+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.1+.25);o.connect(g).connect(ac.destination);o.start(t+i*.1);o.stop(t+i*.1+.3)})}catch(e){}}
 let V=null;
 function findV(){try{V=speechSynthesis.getVoices().find(v=>/^mn/i.test(v.lang))||null}catch(e){V=null}}
-try{findV();speechSynthesis.onvoiceschanged=()=>{const had=!!V;findV();if(!had&&V)render()}}catch(e){}
+try{findV();speechSynthesis.onvoiceschanged=()=>{const had=!!V;findV();if(!had&&V&&S)render()}}catch(e){}
 function say(t){if(!V)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=V;u.lang=V.lang;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
 const sayBtn=t=>V?`<button class="say" data-act="say" data-v="${t}">Сонсох</button>`:'';
 
@@ -167,8 +196,11 @@ const lamb=(c='')=>`<svg class="lamb ${c}" viewBox="0 0 120 110" aria-hidden="tr
 
 function nums(ans,lo,hi,k=3){const s=new Set([ans]);let g=0;while(s.size<k&&g++<200){const v=ans+pick([-2,-1,1,2,3,-3]);if(v>=lo&&v<=hi)s.add(v)}while(s.size<k)s.add(rnd(lo,hi));return shuf([...s])}
 function others(pool,ex,k){return shuf(pool.filter(x=>x!==ex)).slice(0,k)}
+function wordOpts(i){const len=W[i][0].length;let pool=W.map((w,j)=>j).filter(j=>j!==i&&Math.abs(W[j][0].length-len)<=1&&W[j][1]!==W[i][1]);if(pool.length<2)pool=W.map((w,j)=>j).filter(j=>j!==i);return shuf([i,...shuf(pool).slice(0,2)])}
 
 function gen(mode){
+ if(mode==='mix')mode=pick(MIX);
+ const lv=LV();
  if(mode==='let'){
   const t=pick(['lp','lc','lm']);
   if(t==='lc'){const i=rnd(0,A.length-1),L=A[i][0],o=shuf([L,...others(A.map(a=>a[0]),L,3)]).map(x=>x.toLowerCase());return{t,L,o,ans:o.indexOf(L.toLowerCase())}}
@@ -176,31 +208,41 @@ function gen(mode){
   if(t==='lp'){const o=shuf([i,...others(STARTS,i,2)]);return{t,L,o,ans:o.indexOf(i)}}
   const o=shuf([L,...others(STARTS.map(j=>A[j][0]),L,3)]);return{t,L,i,o,ans:o.indexOf(L)}
  }
- if(mode==='rp'){const i=rnd(0,W.length-1),len=W[i][0].length;let pool=W.map((w,j)=>j).filter(j=>j!==i&&Math.abs(W[j][0].length-len)<=1&&W[j][1]!==W[i][1]);const o=shuf([i,...shuf(pool).slice(0,2)]);return{t:'rp',i,o,ans:o.indexOf(i)}}
+ if(mode==='rp'||mode==='rd'){const i=rnd(0,W.length-1),o=wordOpts(i);return{t:mode,i,o,ans:o.indexOf(i)}}
  if(mode==='rb'){const short=W.map((w,j)=>j).filter(j=>W[j][0].length<=5),i=pick(short),w=W[i][0];let tl=shuf([...w]);if(tl.join('')===w&&w.length>1)tl=tl.reverse();return{t:'rb',i,tl,used:tl.map(()=>0),f:0}}
- if(mode==='cnt'){const n=rnd(1,10);return{t:'cnt',n,e:pick(THINGS),o:nums(n,1,10)}}
- if(mode==='add'){const a=rnd(1,6),b=rnd(1,Math.min(5,10-a));return{t:'add',a,b,e:pick(THINGS),o:nums(a+b,1,10)}}
- const a=rnd(2,10),b=rnd(1,Math.min(a,5));return{t:'sub',a,b,e:pick(THINGS),o:nums(a-b,0,10)}
+ if(mode==='sy'){const i=pick(MULTI),sy=W[i][2];let d=pick(W[pick(MULTI)][2]);let g=0;while(sy.includes(d)&&g++<30)d=pick(W[pick(MULTI)][2]);let tl=shuf([...sy,d]);if(tl.slice(0,sy.length).join()===sy.join())tl=shuf(tl);return{t:'sy',i,tl,used:tl.map(()=>0),f:0}}
+ if(mode==='sm'){const i=pick(MULTI),sy=W[i][2],k=rnd(0,sy.length-1),c=sy[k];const pool=[...new Set(W.flatMap(w=>w[2]))].filter(x=>x!==c&&!sy.includes(x));const near=pool.filter(x=>Math.abs(x.length-c.length)<=1);const o=shuf([c,...shuf(near.length>=2?near:pool).slice(0,2)]);return{t:'sm',i,k,o,ans:o.indexOf(c)}}
+ if(mode==='sc'){const n3=W.map((w,j)=>j);const i=pick(n3),n=W[i][2].length,o=[1,2,3,4].slice(0,Math.max(3,n));return{t:'sc',i,o,ans:o.indexOf(n)}}
+ if(mode==='cnt'){const n=rnd(1,lv);return{t:'cnt',n,e:pick(THINGS),o:nums(n,1,lv)}}
+ if(mode==='add'){const a=rnd(1,lv-1),b=rnd(1,lv-a);return{t:'add',a,b,e:pick(THINGS),o:nums(a+b,1,lv)}}
+ if(mode==='cmp'){const a=rnd(1,lv);let b=rnd(1,lv);while(b===a)b=rnd(1,lv);return{t:'cmp',o:[a,b],v:Math.max(a,b)>10?1:rnd(0,1),e:pick(THINGS),ans:a>b?0:1}}
+ if(mode==='seq'){const st=rnd(lv===20?0:1,lv-4),k=rnd(0,4),sq=[0,1,2,3,4].map(x=>st+x);return{t:'seq',sq,k,o:nums(sq[k],0,lv),ans:-1}}
+ const a=rnd(2,lv),b=rnd(1,Math.min(a,lv===20?10:5));return{t:'sub',a,b,e:pick(THINGS),o:nums(a-b,0,lv)}
 }
-function fix(q){if(q.t==='cnt')q.ans=q.o.indexOf(q.n);if(q.t==='add')q.ans=q.o.indexOf(q.a+q.b);if(q.t==='sub')q.ans=q.o.indexOf(q.a-q.b);q=JSON.parse(JSON.stringify(q));q.bad=[];q.miss=0;q.lock=0;return q}
+function fix(q){if(q.t==='cnt')q.ans=q.o.indexOf(q.n);if(q.t==='add')q.ans=q.o.indexOf(q.a+q.b);if(q.t==='sub')q.ans=q.o.indexOf(q.a-q.b);if(q.t==='seq')q.ans=q.o.indexOf(q.sq[q.k]);q=JSON.parse(JSON.stringify(q));q.bad=[];q.miss=0;q.lock=0;return q}
 
-function begin(mode){if(mode==='abc'){S.view='abc';render();return}S.view='play';S.r={mode,n:0,got:0,res:[],q:fix(gen(mode)),msg:''};render()}
+function begin(mode){if(mode==='abc'||mode==='words'){S.view=mode;render();scrollTo(0,0);return}S.view='play';S.r={mode,n:0,got:0,res:[],q:fix(gen(mode)),msg:''};render();scrollTo(0,0)}
 function next(){const r=S.r;r.res.push(r.q.miss?0:1);r.n++;if(r.n>=N){S.view='done';render();return}r.q=fix(gen(r.mode));r.msg='';render()}
-function right(){const r=S.r,q=r.q;q.lock=1;tone(1);r.msg=pick(PRAISE);if(!q.miss){r.got++;S.p.s++;if(r.mode==='let')S.p.m[q.L]=(S.p.m[q.L]||0)+1}save();render(1);setTimeout(()=>{if(S.r===r&&r.q===q&&S.view==='play')next()},1100)}
+function right(){const r=S.r,q=r.q;q.lock=1;tone(1);r.msg=pick(PRAISE);if(!q.miss){r.got++;S.p.s++;if(q.L)S.p.m[q.L]=(S.p.m[q.L]||0)+1}save();render(1);if(q.i!=null&&q.t!=='lm'&&q.t!=='lp')say(cap(W[q.i][0]));setTimeout(()=>{if(S.r===r&&r.q===q&&S.view==='play')next()},1300)}
 function choose(v){const q=S.r.q;if(q.lock||q.bad.includes(v))return;if(v===q.ans){q.ok=v;right()}else{q.bad.push(v);q.last=v;q.miss++;tone(0);S.r.msg='Дахиад оролдоорой';render()}}
-function tile(k){const q=S.r.q;if(q.lock||q.used[k])return;const w=W[q.i][0];if(q.tl[k]===w[q.f]){q.used[k]=1;q.f++;q.last=-1;if(q.f===w.length){say(cap(w));right();return}tone(1);S.r.msg='';render()}else{q.last=k;q.miss++;tone(0);S.r.msg='Өөр үсэг сонгоорой';render()}}
+function tile(k){const q=S.r.q;if(q.lock||q.used[k])return;const seq=q.t==='rb'?[...W[q.i][0]]:W[q.i][2];if(q.tl[k]===seq[q.f]){q.used[k]=1;q.f++;q.last=-1;if(q.f===seq.length){right();return}tone(1);S.r.msg='';render()}else{q.last=k;q.miss++;tone(0);S.r.msg=q.t==='rb'?'Өөр үсэг сонгоорой':'Өөр үе сонгоорой';render()}}
 
 const hl=(w,L)=>{const k=w.toLowerCase().indexOf(L.toLowerCase());return k<0?w:w.slice(0,k)+'<em>'+w[k]+'</em>'+w.slice(k+1)};
-const grp=(n,e,x=0)=>`<div class="grp emo">${Array.from({length:n},(_,i)=>`<span class="${i>=n-x?'x':''}">${e}</span>`).join('')}</div>`;
+const grp=(n,e,x=0,fs='')=>`<div class="grp emo" ${fs?`style="font-size:${fs}"`:''}>${Array.from({length:n},(_,i)=>`<span class="${i>=n-x?'x':''}">${e}</span>`).join('')}</div>`;
+const gsize=n=>n>12?'clamp(22px,4vw,30px)':'';
 const opt=(q,i,inner)=>`<button class="opt ${q.ok===i?'ok':''} ${q.bad.includes(i)?'bad':''} ${q.last===i?'shake':''}" data-act="pick" data-v="${i}">${inner}</button>`;
+const sylHtml=(sy,gap=-1,show)=>`<div class="syl">${capS(sy).map((s,j)=>j===gap?(show?`<span class="ok">${s}</span>`:'<span class="gap">?</span>'):`<span>${s}</span>`).join('<i>-</i>')}</div>`;
 
 function vHome(){
- const card=(t,c,ico,p,ms)=>`<section class="card"><h3><i style="background:${c}">${ico}</i>${t}</h3><p>${p}</p>${ms.map(([m,s])=>`<button data-act="go" data-v="${m}">${MODES[m]}<small>${s}</small></button>`).join('')}</section>`;
- return `<div class="hero">${lamb()}<div><h2>Сайн уу! Өнөөдөр юу сурах вэ?</h2><p>${S.p.s} од цуглуулсан · ${mastered()}/35 үсэг цээжилсэн</p></div></div>
+ const card=(t,c,ico,p,ms,extra='',cls='')=>`<section class="card ${cls}"><h3><i style="background:${c}">${ico}</i>${t}</h3><p>${p}</p>${extra}${ms.map(([m,s])=>`<button data-act="go" data-v="${m}">${MODES[m]}<small>${s}</small></button>`).join('')}</section>`;
+ const q='10 асуулт',lv=LV();
+ const lvb=`<div class="lv" role="group" aria-label="Түвшин"><button class="${lv===10?'on':''}" data-act="lv" data-v="10">10 хүртэл</button><button class="${lv===20?'on':''}" data-act="lv" data-v="20">20 хүртэл</button></div>`;
+ return `<div class="hero">${lamb()}<div><h2>Сайн уу! Өнөөдөр юу сурах вэ?</h2><p>${S.p.s} од цуглуулсан · ${mastered()}/35 үсэг цээжилсэн · ${W.length} үг</p></div></div>
  <div class="cards">
- ${card('Үсэг','#ef4a3c','Аа','35 үсгийг зурагтай нь цээжилье',[['abc','Үзэх'],['let','10 асуулт']])}
- ${card('Унших','#2f7de1','Үг','Үсгээс үг бүтээж уншиж сурья',[['rp','10 асуулт'],['rb','10 асуулт']])}
- ${card('Тоо','#22a861','1+2','10 хүртэл тоолж, бодож сурья',[['cnt','10 асуулт'],['add','10 асуулт'],['sub','10 асуулт']])}
+ ${card('Үсэг','#ef4a3c','Аа','35 үсгийг зурагтай нь цээжилье',[['abc','Үзэх'],['let',q]])}
+ ${card('Унших','#2f7de1','Үг','Үеэр нь уншиж, үг бүтээж сурья',[['words','Үзэх'],['sc',q],['sy',q],['sm',q],['rd',q],['rp',q],['rb',q]])}
+ ${card('Тоо','#22a861','1+2','Тоолж, харьцуулж, бодож сурья',[['cnt',q],['add',q],['sub',q],['cmp',q],['seq',q]],lvb)}
+ ${card('Сорил','#3a2600','★','Бүх төрлийн асуултаас холиод асууна',[['mix',q]],'','mix')}
  </div>`
 }
 function vAbc(){
@@ -210,20 +252,32 @@ function vAbc(){
  <div class="abc">${A.map((a,j)=>`<button class="${j===i?'on':''} ${(S.p.m[a[0]]||0)>=2?'m':''}" data-act="aset" data-v="${j}" aria-label="${a[0]} үсэг">${a[0]}</button>`).join('')}</div>
  <p class="note">★ тэмдэгтэй үсгийг «Үсэг таних» тоглоомд 2 удаа анхны оролдлогоор зөв хариулсан гэсэн үг.</p></div>`
 }
+function vWords(){
+ return `<div class="play"><div class="ask">${lamb()}<div class="bub">Үгийг үеэр нь уншаарай. Үе бүрд нэг алга ташаарай!</div></div>
+ ${Object.keys(GROUPS).map(g=>`<h3 class="gh">${g}</h3><div class="words">${WG.filter(x=>x[0]===g).map(([_,i])=>`<button data-act="w" data-v="${i}"><span class="emo">${W[i][1]}</span><span>${capS(W[i][2]).join('-')}</span></button>`).join('')}</div>`).join('')}</div>`
+}
 function vPlay(hop){
- const r=S.r,q=r.q;let ask='',stage='',opts='';
+ const r=S.r,q=r.q;let ask='',stage='',opts='';const done=q.ok!=null||q.lock;
  if(q.t==='lp'){ask=`«${q.L}» үсгээр эхэлдэг зургийг ол`;stage=`<div class="big">${q.L}${q.L.toLowerCase()}</div>`;opts=q.o.map((j,k)=>opt(q,k,`<span class="emo">${A[j][2]}</span><small>${q.ok===k?A[j][1]:''}</small>`)).join('')}
  if(q.t==='lc'){ask=`«${q.L}» том үсгийн жижиг үсгийг ол`;stage=`<div class="big">${q.L}</div>`;opts=q.o.map((x,k)=>opt(q,k,x)).join('')}
  if(q.t==='lm'){const w=A[q.i][1];ask='Үгийн эхний үсгийг ол';stage=`<div class="pic emo">${A[q.i][2]}</div><div class="word">${q.ok!=null?'<em>'+w[0]+'</em>':'_'}${w.slice(1)}</div>`;opts=q.o.map((x,k)=>opt(q,k,x)).join('')}
- if(q.t==='rp'){ask='Зурагт тохирох үгийг уншаад сонго';stage=`<div class="pic emo">${W[q.i][1]}</div>`;opts=q.o.map((j,k)=>opt(q,k,`<span style="font-size:.62em">${cap(W[j][0])}</span>`)).join('')}
- if(q.t==='rb'){const w=W[q.i][0];ask='Үсгийг дарааллаар нь дарж үг бүтээ';stage=`<div class="pic emo">${W[q.i][1]}</div><div class="slots">${[...w].map((c,k)=>`<div class="slot ${k<q.f?'f':''}">${k<q.f?c:''}</div>`).join('')}</div>`;opts=`<div class="tiles" style="grid-column:1/-1">${q.tl.map((c,k)=>`<button class="tile ${q.last===k?'shake':''}" data-act="tile" data-v="${k}" ${q.used[k]?'disabled':''}>${c}</button>`).join('')}</div>`}
- if(q.t==='cnt'){ask=`Хэдэн ${q.e} байна вэ? Тоол`;stage=grp(q.n,q.e)}
- if(q.t==='add'){ask='Нийлээд хэд болох вэ?';stage=`${grp(q.a,q.e)}<span class="sign">+</span>${grp(q.b,q.e)}`;stage+=`<div class="eq" style="flex-basis:100%">${q.a} + ${q.b} = ${q.ok!=null?q.a+q.b:'?'}</div>`}
- if(q.t==='sub'){ask='Зураастайг нь хасвал хэд үлдэх вэ?';stage=`${grp(q.a,q.e,q.b)}<div class="eq" style="flex-basis:100%">${q.a} − ${q.b} = ${q.ok!=null?q.a-q.b:'?'}</div>`}
- if(['cnt','add','sub'].includes(q.t))opts=q.o.map((x,k)=>opt(q,k,x)).join('');
+ if(q.t==='rp'){ask='Зурагт тохирох үгийг уншаад сонго';stage=`<div class="pic emo">${W[q.i][1]}</div>${done?sylHtml(W[q.i][2]):''}`;opts=q.o.map((j,k)=>opt(q,k,`<span style="font-size:.62em">${cap(W[j][0])}</span>`)).join('')}
+ if(q.t==='rd'){ask='Үгийг уншаад тохирох зургийг ол';stage=sylHtml(W[q.i][2]);opts=q.o.map((j,k)=>opt(q,k,`<span class="emo">${W[j][1]}</span>`)).join('')}
+ if(q.t==='sc'){ask='Энэ үг хэдэн үетэй вэ? Алга ташиж тоолоорой';stage=`<div class="pic emo">${W[q.i][1]}</div>${done?sylHtml(W[q.i][2]):`<div class="word">${cap(W[q.i][0])}</div>`}`;opts=q.o.map((x,k)=>opt(q,k,x)).join('')}
+ if(q.t==='sm'){ask='Дутуу үеийг ол';stage=`<div class="pic emo">${W[q.i][1]}</div>${sylHtml(W[q.i][2],q.k,done)}`;opts=q.o.map((x,k)=>opt(q,k,`<span style="font-size:.8em">${x.toLowerCase()}</span>`)).join('')}
+ if(q.t==='rb'||q.t==='sy'){const seq=q.t==='rb'?[...W[q.i][0]]:capS(W[q.i][2]),wide=q.t==='sy'?' w':'';ask=q.t==='rb'?'Үсгийг дарааллаар нь дарж үг бүтээ':'Үеүдийг дарааллаар нь нийлүүлж үг бүтээ';
+  stage=`<div class="pic emo">${W[q.i][1]}</div><div class="slots">${seq.map((c,k)=>`<div class="slot${wide} ${k<q.f?'f':''}">${k<q.f?c:''}</div>`).join('')}</div>`;
+  opts=`<div class="tiles" style="grid-column:1/-1">${q.tl.map((c,k)=>`<button class="tile${wide} ${q.last===k?'shake':''}" data-act="tile" data-v="${k}" ${q.used[k]?'disabled':''}>${q.t==='sy'?c.toLowerCase():c}</button>`).join('')}</div>`}
+ if(q.t==='cnt'){ask=`Хэдэн ${q.e} байна вэ? Тоол`;stage=grp(q.n,q.e,0,gsize(q.n))}
+ if(q.t==='add'){ask='Нийлээд хэд болох вэ?';const fs=gsize(Math.max(q.a,q.b));stage=`${grp(q.a,q.e,0,fs)}<span class="sign">+</span>${grp(q.b,q.e,0,fs)}<div class="eq" style="flex-basis:100%">${q.a} + ${q.b} = ${q.ok!=null?q.a+q.b:'?'}</div>`}
+ if(q.t==='sub'){ask='Зураастайг нь хасвал хэд үлдэх вэ?';stage=`${grp(q.a,q.e,q.b,gsize(q.a))}<div class="eq" style="flex-basis:100%">${q.a} − ${q.b} = ${q.ok!=null?q.a-q.b:'?'}</div>`}
+ if(q.t==='cmp'){ask=q.v?'Аль тоо их вэ?':`Аль талд нь ${q.e} их байна вэ?`;stage=`<div class="eq">${done?`${q.o[0]} ${q.o[0]>q.o[1]?'&gt;':'&lt;'} ${q.o[1]}`:(q.v?`${q.o[0]} ? ${q.o[1]}`:'?')}</div>`;opts=q.o.map((n,k)=>opt(q,k,q.v?n:`${grp(n,q.e,0,'clamp(18px,3.4vw,26px)')}${done?`<small>${n}</small>`:''}`)).join('')}
+ if(q.t==='seq'){ask='Алга болсон тоог ол';stage=`<div class="seq">${q.sq.map((n,j)=>j===q.k&&!done?'<b class="q">?</b>':`<b>${n}</b>`).join('')}</div>`}
+ if(['cnt','add','sub','seq'].includes(q.t))opts=q.o.map((x,k)=>opt(q,k,x)).join('');
  const dots=Array.from({length:N},(_,k)=>`<b class="${k<r.n?(r.res[k]?'y':'n'):''} ${k===r.n?'c':''}"></b>`).join('');
+ const nopt=q.o?q.o.length:0;
  return `<div class="top"><div class="dots" aria-label="${r.n+1}/${N} асуулт">${dots}</div><span style="margin-left:auto">${MODES[r.mode]} · ${r.n+1}/${N}</span></div>
- <div class="play"><div class="ask">${lamb(hop?'hop':'')}<div class="bub">${r.msg||ask}</div></div><div class="stage">${stage}</div><div class="opts ${q.o&&q.o.length>3?'f4':''}">${opts}</div></div>`
+ <div class="play"><div class="ask">${lamb(hop?'hop':'')}<div class="bub">${r.msg||ask}</div></div><div class="stage">${stage}</div><div class="opts f${nopt}">${opts}</div></div>`
 }
 function vDone(){const r=S.r;const msg=r.got>=9?'Гайхалтай!':r.got>=6?'Сайн байна!':'Дахиад тоглоод үзье!';
  return `<div class="play done">${lamb('hop')}<h2>${msg}</h2><div class="stars">${'★'.repeat(r.got)}<s>${'★'.repeat(N-r.got)}</s></div><p>${N} асуултаас ${r.got}-д нь анхны оролдлогоор зөв хариуллаа.</p>
@@ -232,19 +286,21 @@ function vDone(){const r=S.r;const msg=r.got>=9?'Гайхалтай!':r.got>=6?'
 function render(hop){
  $('pill').textContent='★ '+S.p.s;
  $('homeBtn').hidden=S.view==='home';
- app.innerHTML=S.view==='abc'?vAbc():S.view==='play'?vPlay(hop):S.view==='done'?vDone():vHome();
+ app.innerHTML=S.view==='abc'?vAbc():S.view==='words'?vWords():S.view==='play'?vPlay(hop):S.view==='done'?vDone():vHome();
 }
 app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
  if(a==='go')begin(v);else if(a==='home'){S.view='home';render()}
  else if(a==='pick')choose(+v);else if(a==='tile')tile(+v);
  else if(a==='aset'){S.ai=+v;render();say(A[S.ai][0]+'. '+A[S.ai][1])}
  else if(a==='ab'){S.ai=(S.ai+ +v+A.length)%A.length;render()}
+ else if(a==='lv'){S.p.lv=+v;save();render()}
+ else if(a==='w'){say(cap(W[+v][0]));b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}
  else if(a==='say')say(v)});
 $('homeBtn').addEventListener('click',()=>{S.view='home';render()});
 addEventListener('keydown',e=>{if(S.view==='abc'&&/Arrow(Left|Right)/.test(e.key)){S.ai=(S.ai+(e.key==='ArrowRight'?1:-1)+A.length)%A.length;render()}
  if(S.view==='play'&&/^[1-4]$/.test(e.key)&&S.r.q.o&&+e.key<=S.r.q.o.length)choose(+e.key-1)});
 
-function start(d){S=d&&d.view?d:{view:'home',p:load(),ai:0,r:null};if(S.view==='play'&&S.r&&S.r.q.lock)next();else render()}
+function start(d){S=d&&d.view?d:{view:'home',p:load(),ai:0,r:null};S.p.lv=S.p.lv||10;if(S.view==='play'&&S.r&&S.r.q.lock)next();else render()}
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
