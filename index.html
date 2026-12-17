@@ -114,11 +114,10 @@ main{max-width:1100px;margin:0 auto;padding:8px max(16px,3vw) 34vh}
 .wd{display:grid;justify-items:center;position:sticky;top:8px;z-index:2;box-shadow:0 8px 0 rgba(0,0,0,.12)}
 .wd .syl{flex-basis:auto}
 .claps{margin:0;font-size:20px}
-.syl.lit span{animation:lit .6s both;animation-delay:calc(var(--d)*.8s + .2s)}
+.syl span{transition:transform .2s,background .2s}.syl span.on{transform:scale(1.25);background:var(--sun);color:#3a2600}
 .rst{margin-top:10px;min-height:44px;background:rgba(255,255,255,.18);color:#fff;font-size:15px}
 .cf{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);color:var(--cink);border-radius:18px;padding:12px 14px}
 .cf button{background:var(--red);color:#fff;min-height:44px}.cf button.alt{background:var(--soft);color:var(--cink)}
-@keyframes lit{0%{transform:scale(1)}40%{transform:scale(1.3);background:var(--sun);color:#3a2600}100%{transform:scale(1)}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @keyframes hop{30%{transform:translateY(-18px) rotate(-6deg)}60%{transform:translateY(0)}}
 @media(max-width:560px){.opts.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:1fr;text-align:center}.hero .lamb{width:80px}}
@@ -141,10 +140,10 @@ main{max-width:1100px;margin:0 auto;padding:8px max(16px,3vw) 34vh}
 <main id="app"><p>Ачаалж байна…</p></main>
 <script>
 {
-const A=[['А','Алим','🍎'],['Б','Баавгай','🐻'],['В','Вагон','🚃'],['Г','Гахай','🐖'],['Д','Дугуй','🚲'],['Е','Есөн','9️⃣'],['Ё','Ёотон','🍬'],['Ж','Жираф','🦒'],['З','Заан','🐘'],['И','Ирвэс','🐆'],['Й','Йогурт','🥛'],['К','Компьютер','💻'],['Л','Лууван','🥕'],['М','Муур','🐈'],['Н','Нар','☀️'],['О','Од','⭐'],['Ө','Өндөг','🥚'],['П','Панда','🐼'],['Р','Робот','🤖'],['С','Сар','🌙'],['Т','Тэмээ','🐫'],['У','Ус','💧'],['Ү','Үхэр','🐄'],['Ф','Футбол','⚽'],['Х','Хонь','🐑'],['Ц','Цэцэг','🌸'],['Ч','Чоно','🐺'],['Ш','Шувуу','🐦'],['Щ','Щётка','🪥'],['Ъ','Явъя','🚶'],['Ь','Морь','🐎'],['Ы','Номын','📚'],['Э','Ээж','👩'],['Ю','Юпитер','🪐'],['Я','Ямаа','🐐']];
+const A=[['А','Алим','🍎'],['Б','Баавгай','🐻'],['В','Вагон','🚃'],['Г','Гахай','🐖'],['Д','Дугуй','🚲'],['Е','Есөн','9️⃣'],['Ё','Ёотон','🍬'],['Ж','Жимс','🍇'],['З','Заан','🐘'],['И','Ирвэс','🐆'],['Й','Йогурт','🥛'],['К','Компьютер','💻'],['Л','Лууван','🥕'],['М','Муур','🐈'],['Н','Нар','☀️'],['О','Од','⭐'],['Ө','Өндөг','🥚'],['П','Панда','🐼'],['Р','Робот','🤖'],['С','Сар','🌙'],['Т','Тэмээ','🐫'],['У','Ус','💧'],['Ү','Үхэр','🐄'],['Ф','Футбол','⚽'],['Х','Хонь','🐑'],['Ц','Цэцэг','🌸'],['Ч','Чоно','🐺'],['Ш','Шувуу','🐦'],['Щ','Щётка','🪥'],['Ъ','Явъя','🚶'],['Ь','Морь','🐎'],['Ы','Номын','📚'],['Э','Ээж','👩'],['Ю','Юпитер','🪐'],['Я','Ямаа','🐐']];
 const STARTS=A.map((a,i)=>i).filter(i=>!'ЪЬЫ'.includes(A[i][0]));
 const GROUPS={
-'Амьтан':'МУУР 🐈,НО-ХОЙ 🐕,ХОНЬ 🐑,МОРЬ 🐎,Ү-ХЭР 🐄,ТЭ-МЭЭ 🐫,Я-МАА 🐐,ГА-ХАЙ 🐖,ЗААН 🐘,ЧО-НО 🐺,ШУ-ВУУ 🐦,ЗА-ГАС 🐟,БААВ-ГАЙ 🐻,ТА-ХИА 🐔,ТУУ-ЛАЙ 🐰,Ү-НЭГ 🦊,ХУЛ-ГА-НА 🐭,МЭЛ-ХИЙ 🐢,ЭР-ВЭЭ-ХЭЙ 🦋,ЗӨ-ГИЙ 🐝,АР-СЛАН 🦁,ПАН-ДА 🐼,САР-МАГ-ЧИН 🐒,ЛУУ 🐉,ЖИ-РАФ 🦒',
+'Амьтан':'МУУР 🐈,НО-ХОЙ 🐕,ХОНЬ 🐑,МОРЬ 🐎,Ү-ХЭР 🐄,ТЭ-МЭЭ 🐫,Я-МАА 🐐,ГА-ХАЙ 🐖,ЗААН 🐘,ЧО-НО 🐺,ШУ-ВУУ 🐦,ЗА-ГАС 🐟,БААВ-ГАЙ 🐻,ТА-ХИА 🐔,ТУУ-ЛАЙ 🐰,Ү-НЭГ 🦊,ХУЛ-ГА-НА 🐭,МЭЛ-ХИЙ 🐢,ЭР-ВЭЭ-ХЭЙ 🦋,ЗӨ-ГИЙ 🐝,АР-СЛАН 🦁,ПАН-ДА 🐼,САР-МАГ-ЧИН 🐒,ЛУУ 🐉,А-НААШ 🦒',
 'Хоол':'А-ЛИМ 🍎,ТАЛХ 🍞,СҮҮ 🥛,ЧИ-ХЭР 🍬,ЛУУ-ВАН 🥕,ӨН-ДӨГ 🥚,БА-НА-НА 🍌,ЛИЙР 🍐,ТАР-ВАС 🍉,ЗАЙР-МАГ 🍦,ТӨМС 🥔,БЯС-ЛАГ 🧀,БУУЗ 🥟,ЦАЙ 🍵,МАХ 🍖,БЯ-ЛУУ 🎂,ПО-МИ-ДОР 🍅',
 'Гэр, эд зүйл':'ГЭР 🏠,НОМ 📚,А-Я-ГА ☕,ХАЛ-БА-ГА 🥄,ГУ-ТАЛ 👞,МАЛ-ГАЙ 🧢,ЦҮНХ 👜,ЦАГ ⏰,ТҮЛ-ХҮҮР 🔑,ХААЛ-ГА 🚪,САН-ДАЛ 🪑,ХА-РАН-ДАА ✏️,БӨМ-БӨГ ⚽,БӨМ-БӨ-ЛӨГ 🎈,ХАЙЧ ✂️,У-ТАС 📱,ДЭН-ЛЭЭ 💡,ДУ-ГУЙ 🚲,МА-ШИН 🚗,ОН-ГОЦ ✈️,ЗАВЬ ⛵,АВ-ТО-БУС 🚌',
 'Байгаль':'НАР ☀️,САР 🌙,ОД ⭐,МОД 🌳,УС 💧,ЦАС ❄️,ЦЭ-ЦЭГ 🌸,ГАЛ 🔥,ҮҮЛ ☁️,БО-РОО 🌧️,СО-ЛОН-ГО 🌈,УУЛ ⛰️,НАВЧ 🍁',
@@ -177,6 +176,17 @@ let V=null;
 function findV(){try{V=speechSynthesis.getVoices().find(v=>/^mn/i.test(v.lang))||null}catch(e){V=null}}
 try{findV();speechSynthesis.onvoiceschanged=()=>{const had=!!V;findV();if(!had&&V&&S)render()}}catch(e){}
 function say(t){if(!V)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=V;u.lang=V.lang;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const AU=w=>'a/'+encodeURIComponent(w.toLowerCase());
+let curA=null;
+function play(u){return new Promise(res=>{try{if(curA)curA.pause();const a=new Audio(u);curA=a;let d=0;const f=v=>{if(!d){d=1;res(v)}};a.onended=()=>f(true);a.onerror=()=>f(false);a.play().catch(()=>f(false));setTimeout(()=>f(!a.paused||a.ended),6000)}catch(e){res(false)}})}
+function speak(t){return new Promise(res=>{if(!V)return res(false);try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=V;u.lang=V.lang;u.rate=.8;u.onend=()=>res(true);u.onerror=()=>res(false);speechSynthesis.speak(u);setTimeout(()=>res(true),4000)}catch(e){res(false)}})}
+async function sayWord(i){const w=W[i][0];if(!await play(AU(w)+'.mp3'))say(cap(w))}
+let RT=0;
+async function readWord(i){const tok=++RT,sy=W[i][2],w=W[i][0];await sleep(250);
+ for(let j=0;j<sy.length;j++){if(tok!==RT)return;const sp=document.querySelectorAll('#wd .syl span');sp.forEach((x,k)=>x.classList.toggle('on',k===j));
+  const t0=Date.now();const ok=await play(AU(w)+'-'+(j+1)+'.mp3')||await speak(sy[j].toLowerCase());const left=(ok?350:800)-(Date.now()-t0);if(left>0)await sleep(left)}
+ if(tok!==RT)return;document.querySelectorAll('#wd .syl span').forEach(x=>x.classList.add('on'));await sayWord(i);await sleep(400);if(tok===RT)document.querySelectorAll('#wd .syl span').forEach(x=>x.classList.remove('on'))}
 const sayBtn=t=>V?`<button class="say" data-act="say" data-v="${t}">Сонсох</button>`:'';
 
 const lamb=(c='')=>`<svg class="lamb ${c}" viewBox="0 0 120 110" aria-hidden="true"><g fill="#fff" stroke="#e3dccb" stroke-width="2"><circle cx="40" cy="60" r="20"/><circle cx="62" cy="52" r="22"/><circle cx="84" cy="62" r="19"/><circle cx="60" cy="74" r="20"/><circle cx="36" cy="44" r="14"/></g><rect x="44" y="86" width="8" height="18" rx="4" fill="#3a2a24"/><rect x="72" y="86" width="8" height="18" rx="4" fill="#3a2a24"/><ellipse cx="22" cy="58" rx="17" ry="20" fill="#3a2a24"/><ellipse cx="6" cy="48" rx="9" ry="5" fill="#3a2a24" transform="rotate(-25 6 48)"/><ellipse cx="34" cy="40" rx="9" ry="5" fill="#3a2a24" transform="rotate(25 34 40)"/><circle cx="16" cy="54" r="4" fill="#fff"/><circle cx="28" cy="54" r="4" fill="#fff"/><circle cx="17" cy="55" r="2" fill="#111"/><circle cx="29" cy="55" r="2" fill="#111"/><path d="M17 68 Q22 72 27 68" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="11" cy="64" r="3" fill="#ff8fa3" opacity=".8"/><circle cx="33" cy="64" r="3" fill="#ff8fa3" opacity=".8"/></svg>`;
@@ -210,7 +220,7 @@ function fix(q){if(q.t==='cnt')q.ans=q.o.indexOf(q.n);if(q.t==='add')q.ans=q.o.i
 
 function begin(mode){if(mode==='abc'||mode==='words'){S.view=mode;render();scrollTo(0,0);return}S.view='play';S.r={mode,n:0,got:0,res:[],q:fix(gen(mode)),msg:''};render();scrollTo(0,0)}
 function next(){const r=S.r;r.res.push(r.q.miss?0:1);r.n++;if(r.n>=N){S.view='done';render();return}r.q=fix(gen(r.mode));r.msg='';render()}
-function right(){const r=S.r,q=r.q;q.lock=1;tone(1);r.msg=pick(PRAISE);if(!q.miss){r.got++;S.p.s++;if(q.L)S.p.m[q.L]=(S.p.m[q.L]||0)+1}save();render(1);if(q.i!=null&&q.t!=='lm'&&q.t!=='lp')say(cap(W[q.i][0]));setTimeout(()=>{if(S.r===r&&r.q===q&&S.view==='play')next()},1300)}
+function right(){const r=S.r,q=r.q;q.lock=1;tone(1);r.msg=pick(PRAISE);if(!q.miss){r.got++;S.p.s++;if(q.L)S.p.m[q.L]=(S.p.m[q.L]||0)+1}save();render(1);if(q.i!=null&&q.t!=='lm'&&q.t!=='lp')sayWord(q.i);setTimeout(()=>{if(S.r===r&&r.q===q&&S.view==='play')next()},1300)}
 function choose(v){const q=S.r.q;if(q.lock||q.bad.includes(v))return;if(v===q.ans){q.ok=v;right()}else{q.bad.push(v);q.last=v;q.miss++;tone(0);S.r.msg='Дахиад оролдоорой';render()}}
 function tile(k){const q=S.r.q;if(q.lock||q.used[k])return;const seq=q.t==='rb'?[...W[q.i][0]]:W[q.i][2];if(q.tl[k]===seq[q.f]){q.used[k]=1;q.f++;q.last=-1;if(q.f===seq.length){right();return}tone(1);S.r.msg='';render()}else{q.last=k;q.miss++;tone(0);S.r.msg=q.t==='rb'?'Өөр үсэг сонгоорой':'Өөр үе сонгоорой';render()}}
 
@@ -240,7 +250,7 @@ function vAbc(){
  <p class="note">★ тэмдэгтэй үсгийг «Үсэг таних» тоглоомд 2 удаа анхны оролдлогоор зөв хариулсан гэсэн үг.</p></div>`
 }
 function vWords(){
- const i=S.wi,d=i==null?'':`<div class="stage wd" id="wd"><div class="pic emo">${W[i][1]}</div><div class="syl lit" data-k="${S.wk||0}">${capS(W[i][2]).map((s,j)=>`<span style="--d:${j}">${s}</span>`).join('<i>-</i>')}</div><p class="claps">${W[i][2].length} үе · ${'👏'.repeat(W[i][2].length)}</p><button class="say" data-act="w" data-v="${i}">Дахин унших</button></div>`;
+ const i=S.wi,d=i==null?'':`<div class="stage wd" id="wd"><div class="pic emo">${W[i][1]}</div><div class="syl">${capS(W[i][2]).map(s=>`<span>${s}</span>`).join('<i>-</i>')}</div><p class="claps">${W[i][2].length} үе · ${'👏'.repeat(W[i][2].length)}</p><button class="say" data-act="w" data-v="${i}">Дахин унших</button></div>`;
  return `<div class="play"><div class="ask">${lamb()}<div class="bub">${i==null?'Зурган дээр дараарай. Үе бүр гэрэлтэхэд нэг алга ташаад чангаар уншаарай!':'Гэрэлтэж буй үеийг уншаад алга ташаарай!'}</div></div>${d}
  ${Object.keys(GROUPS).map(g=>`<h3 class="gh">${g}</h3><div class="words">${WG.filter(x=>x[0]===g).map(([_,i])=>`<button data-act="w" data-v="${i}"><span class="emo">${W[i][1]}</span><span>${capS(W[i][2]).join('-')}</span></button>`).join('')}</div>`).join('')}</div>`
 }
@@ -277,12 +287,12 @@ function render(hop){
  app.innerHTML=S.view==='abc'?vAbc():S.view==='words'?vWords():S.view==='play'?vPlay(hop):S.view==='done'?vDone():vHome();
 }
 app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
- if(a==='go'){S.wi=null;begin(v)}else if(a==='home'){S.view='home';render()}
+ if(a==='go'){S.wi=null;RT++;begin(v)}else if(a==='home'){S.view='home';render()}
  else if(a==='pick')choose(+v);else if(a==='tile')tile(+v);
  else if(a==='aset'){S.ai=+v;render();say(A[S.ai][0]+'. '+A[S.ai][1])}
  else if(a==='ab'){S.ai=(S.ai+ +v+A.length)%A.length;render()}
  else if(a==='lv'){S.p.lv=+v;save();render()}
- else if(a==='w'){S.wi=+v;S.wk=(S.wk||0)+1;render();say(cap(W[+v][0]));const d=$('wd');if(d&&d.getBoundingClientRect().top<0||d&&d.getBoundingClientRect().top>innerHeight/2)d.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(a==='w'){S.wi=+v;render();readWord(+v);const d=$('wd');if(d&&d.getBoundingClientRect().top<0||d&&d.getBoundingClientRect().top>innerHeight/2)d.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(a==='rst'){S.cf=1;render()}else if(a==='rno'){S.cf=0;render()}
  else if(a==='ryes'){S.p={s:0,m:{},lv:S.p.lv};S.cf=0;save();render()}
  else if(a==='say')say(v)});
