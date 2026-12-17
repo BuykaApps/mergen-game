@@ -9,35 +9,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Бяцхан Маралгоо">
+<meta name="apple-mobile-web-app-title" content="Маралгоо">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-@font-face {
-  font-family: 'Nunito';
-  font-style: normal;
-  font-weight: 700 900;
-  font-display: swap;
-  src: url(fonts/nunito-cyrillic-ext.woff2) format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-@font-face {
-  font-family: 'Nunito';
-  font-style: normal;
-  font-weight: 700 900;
-  font-display: swap;
-  src: url(fonts/nunito-cyrillic.woff2) format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: 'Nunito';
-  font-style: normal;
-  font-weight: 700 900;
-  font-display: swap;
-  src: url(fonts/nunito-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/nunito-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/nunito-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/nunito-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;--bg:light-dark(#2f7de1,#0f1f47);--ink:#fff;--card:light-dark(#fffdf6,#1a2b58);--cink:light-dark(#1b2342,#f2f5ff);--sun:#ffc83d;--red:#ef4a3c;--ok:#22a861;--hill1:light-dark(#7cc95b,#1f4a3a);--hill2:light-dark(#4fae47,#163a2e);--soft:light-dark(#e9f1fd,#24376a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -132,6 +111,14 @@ main{max-width:1100px;margin:0 auto;padding:8px max(16px,3vw) 34vh}
 .lv{display:flex;gap:8px}.card .lv button{flex:1;min-height:44px;font-size:16px;justify-content:center}.card .lv button.on{background:var(--sun);color:#3a2600}
 .card.mix{background:var(--sun);color:#3a2600}.card.mix button{background:#fff8e1;color:#3a2600}
 .opt .grp{max-width:100%}
+.wd{display:grid;justify-items:center;position:sticky;top:8px;z-index:2;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.wd .syl{flex-basis:auto}
+.claps{margin:0;font-size:20px}
+.syl.lit span{animation:lit .6s both;animation-delay:calc(var(--d)*.8s + .2s)}
+.rst{margin-top:10px;min-height:44px;background:rgba(255,255,255,.18);color:#fff;font-size:15px}
+.cf{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);color:var(--cink);border-radius:18px;padding:12px 14px}
+.cf button{background:var(--red);color:#fff;min-height:44px}.cf button.alt{background:var(--soft);color:var(--cink)}
+@keyframes lit{0%{transform:scale(1)}40%{transform:scale(1.3);background:var(--sun);color:#3a2600}100%{transform:scale(1)}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @keyframes hop{30%{transform:translateY(-18px) rotate(-6deg)}60%{transform:translateY(0)}}
 @media(max-width:560px){.opts.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:1fr;text-align:center}.hero .lamb{width:80px}}
@@ -237,7 +224,7 @@ function vHome(){
  const card=(t,c,ico,p,ms,extra='',cls='')=>`<section class="card ${cls}"><h3><i style="background:${c}">${ico}</i>${t}</h3><p>${p}</p>${extra}${ms.map(([m,s])=>`<button data-act="go" data-v="${m}">${MODES[m]}<small>${s}</small></button>`).join('')}</section>`;
  const q='10 асуулт',lv=LV();
  const lvb=`<div class="lv" role="group" aria-label="Түвшин"><button class="${lv===10?'on':''}" data-act="lv" data-v="10">10 хүртэл</button><button class="${lv===20?'on':''}" data-act="lv" data-v="20">20 хүртэл</button></div>`;
- return `<div class="hero">${lamb()}<div><h2>Сайн уу! Өнөөдөр юу сурах вэ?</h2><p>${S.p.s} од цуглуулсан · ${mastered()}/35 үсэг цээжилсэн · ${W.length} үг</p></div></div>
+ return `<div class="hero">${lamb()}<div><h2>Сайн уу! Өнөөдөр юу сурах вэ?</h2><p>${S.p.s} од цуглуулсан · ${mastered()}/35 үсэг цээжилсэн · ${W.length} үг</p>${S.cf?`<div class="cf"><b>Бүх од, цээжилсэн үсгийг 0 болгох уу?</b><button data-act="ryes">Тийм, 0 болго</button><button class="alt" data-act="rno">Үгүй</button></div>`:(S.p.s||mastered()?'<button class="rst" data-act="rst">Оноог 0 болгох</button>':'')}</div></div>
  <div class="cards">
  ${card('Үсэг','#ef4a3c','Аа','35 үсгийг зурагтай нь цээжилье',[['abc','Үзэх'],['let',q]])}
  ${card('Унших','#2f7de1','Үг','Үеэр нь уншиж, үг бүтээж сурья',[['words','Үзэх'],['sc',q],['sy',q],['sm',q],['rd',q],['rp',q],['rb',q]])}
@@ -253,7 +240,8 @@ function vAbc(){
  <p class="note">★ тэмдэгтэй үсгийг «Үсэг таних» тоглоомд 2 удаа анхны оролдлогоор зөв хариулсан гэсэн үг.</p></div>`
 }
 function vWords(){
- return `<div class="play"><div class="ask">${lamb()}<div class="bub">Үгийг үеэр нь уншаарай. Үе бүрд нэг алга ташаарай!</div></div>
+ const i=S.wi,d=i==null?'':`<div class="stage wd" id="wd"><div class="pic emo">${W[i][1]}</div><div class="syl lit" data-k="${S.wk||0}">${capS(W[i][2]).map((s,j)=>`<span style="--d:${j}">${s}</span>`).join('<i>-</i>')}</div><p class="claps">${W[i][2].length} үе · ${'👏'.repeat(W[i][2].length)}</p><button class="say" data-act="w" data-v="${i}">Дахин унших</button></div>`;
+ return `<div class="play"><div class="ask">${lamb()}<div class="bub">${i==null?'Зурган дээр дараарай. Үе бүр гэрэлтэхэд нэг алга ташаад чангаар уншаарай!':'Гэрэлтэж буй үеийг уншаад алга ташаарай!'}</div></div>${d}
  ${Object.keys(GROUPS).map(g=>`<h3 class="gh">${g}</h3><div class="words">${WG.filter(x=>x[0]===g).map(([_,i])=>`<button data-act="w" data-v="${i}"><span class="emo">${W[i][1]}</span><span>${capS(W[i][2]).join('-')}</span></button>`).join('')}</div>`).join('')}</div>`
 }
 function vPlay(hop){
@@ -289,14 +277,16 @@ function render(hop){
  app.innerHTML=S.view==='abc'?vAbc():S.view==='words'?vWords():S.view==='play'?vPlay(hop):S.view==='done'?vDone():vHome();
 }
 app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
- if(a==='go')begin(v);else if(a==='home'){S.view='home';render()}
+ if(a==='go'){S.wi=null;begin(v)}else if(a==='home'){S.view='home';render()}
  else if(a==='pick')choose(+v);else if(a==='tile')tile(+v);
  else if(a==='aset'){S.ai=+v;render();say(A[S.ai][0]+'. '+A[S.ai][1])}
  else if(a==='ab'){S.ai=(S.ai+ +v+A.length)%A.length;render()}
  else if(a==='lv'){S.p.lv=+v;save();render()}
- else if(a==='w'){say(cap(W[+v][0]));b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}
+ else if(a==='w'){S.wi=+v;S.wk=(S.wk||0)+1;render();say(cap(W[+v][0]));const d=$('wd');if(d&&d.getBoundingClientRect().top<0||d&&d.getBoundingClientRect().top>innerHeight/2)d.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(a==='rst'){S.cf=1;render()}else if(a==='rno'){S.cf=0;render()}
+ else if(a==='ryes'){S.p={s:0,m:{},lv:S.p.lv};S.cf=0;save();render()}
  else if(a==='say')say(v)});
-$('homeBtn').addEventListener('click',()=>{S.view='home';render()});
+$('homeBtn').addEventListener('click',()=>{S.view='home';S.cf=0;render()});
 addEventListener('keydown',e=>{if(S.view==='abc'&&/Arrow(Left|Right)/.test(e.key)){S.ai=(S.ai+(e.key==='ArrowRight'?1:-1)+A.length)%A.length;render()}
  if(S.view==='play'&&/^[1-4]$/.test(e.key)&&S.r.q.o&&+e.key<=S.r.q.o.length)choose(+e.key-1)});
 
