@@ -118,6 +118,12 @@ main{max-width:1100px;margin:0 auto;padding:8px max(16px,3vw) 34vh}
 .rst{margin-top:10px;min-height:44px;background:rgba(255,255,255,.18);color:#fff;font-size:15px}
 .cf{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);color:var(--cink);border-radius:18px;padding:12px 14px}
 .cf button{background:var(--red);color:#fff;min-height:44px}.cf button.alt{background:var(--soft);color:var(--cink)}
+.wd .row{gap:8px}.wd .row button{min-height:48px;font-size:17px;padding:0 16px}
+.recp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;flex-basis:100%;background:var(--card);border-radius:16px;padding:10px}
+.recp b{flex-basis:100%;text-align:center;font-size:20px}
+.recb{background:var(--red)!important;color:#fff!important}.recb.on{animation:pulse 1s infinite}
+.mine{font-size:13px;color:var(--ok)}
+@keyframes pulse{50%{opacity:.6}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @keyframes hop{30%{transform:translateY(-18px) rotate(-6deg)}60%{transform:translateY(0)}}
 @media(max-width:560px){.opts.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:1fr;text-align:center}.hero .lamb{width:80px}}
@@ -181,12 +187,29 @@ const AU=w=>'a/'+encodeURIComponent(w.toLowerCase());
 let curA=null;
 function play(u){return new Promise(res=>{try{if(curA)curA.pause();const a=new Audio(u);curA=a;let d=0;const f=v=>{if(!d){d=1;res(v)}};a.onended=()=>f(true);a.onerror=()=>f(false);a.play().catch(()=>f(false));setTimeout(()=>f(!a.paused||a.ended),6000)}catch(e){res(false)}})}
 function speak(t){return new Promise(res=>{if(!V)return res(false);try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=V;u.lang=V.lang;u.rate=.75;u.pitch=1.2;u.onend=()=>res(true);u.onerror=()=>res(false);speechSynthesis.speak(u);setTimeout(()=>res(true),4000)}catch(e){res(false)}})}
-async function sayWord(i){const w=W[i][0];if(!await play(AU(w)+'.mp3'))say(cap(w))}
+const DB=new Promise(res=>{try{const r=indexedDB.open('mergen-rec',1);r.onupgradeneeded=()=>r.result.createObjectStore('r');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+async function idb(mode,fn){const d=await DB;if(!d)return null;return new Promise(res=>{try{const q=fn(d.transaction('r',mode).objectStore('r'));q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}})}
+const REC=new Set();
+idb('readonly',st=>st.getAllKeys()).then(k=>{(k||[]).forEach(x=>REC.add(x));if(S&&S.view==='words')render()});
+async function playRec(k){if(!REC.has(k))return false;const b=await idb('readonly',st=>st.get(k));if(!b)return false;const u=URL.createObjectURL(b);const r=await play(u);URL.revokeObjectURL(u);return r}
+const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+const recKeys=i=>{const w=W[i][0].toLowerCase(),sy=W[i][2];return[...(sy.length>1?sy.map((x,j)=>w+'-'+(j+1)):[]),w]};
+const recLabel=(i,k)=>{const sy=W[i][2];return k<sy.length&&sy.length>1?sy[k].toLowerCase():cap(W[i][0])};
+let STREAM=null,MR=null;
+async function recGo(){const R=S.rec;if(!R)return;
+ if(MR&&MR.state==='recording'){MR.stop();return}
+ try{if(!STREAM||!STREAM.active)STREAM=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){R.err=1;render();return}
+ const ch=[];MR=new MediaRecorder(STREAM);MR.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ MR.onstop=async()=>{const keys=recKeys(R.i),k=keys[R.k];await idb('readwrite',st=>st.put(new Blob(ch,{type:MR.mimeType||'audio/webm'}),k));REC.add(k);R.k++;
+  if(R.k>=keys.length){S.rec=null;try{STREAM.getTracks().forEach(t=>t.stop())}catch(e){}STREAM=null;render();readWord(R.i)}else render()};
+ MR.start();render()}
+async function recDel(i){for(const k of recKeys(i)){await idb('readwrite',st=>st.delete(k));REC.delete(k)}render()}
+async function sayWord(i){const w=W[i][0];if(await playRec(w.toLowerCase()))return;if(!await play(AU(w)+'.mp3'))say(cap(w))}
 let RT=0;
-async function readWord(i){const tok=++RT,sy=W[i][2],w=W[i][0];await sleep(250);
- for(let j=0;j<sy.length;j++){if(tok!==RT)return;const sp=document.querySelectorAll('#wd .syl span');sp.forEach((x,k)=>x.classList.toggle('on',k===j));
-  const t0=Date.now();const ok=await play(AU(w)+'-'+(j+1)+'.mp3')||await speak(sy[j].toLowerCase());const left=(ok?350:800)-(Date.now()-t0);if(left>0)await sleep(left)}
- if(tok!==RT)return;document.querySelectorAll('#wd .syl span').forEach(x=>x.classList.add('on'));await sayWord(i);await sleep(400);if(tok===RT)document.querySelectorAll('#wd .syl span').forEach(x=>x.classList.remove('on'))}
+async function readWord(i){const tok=++RT,sy=W[i][2],w=W[i][0];await sleep(250);const lit=f=>document.querySelectorAll('#wd .syl span').forEach(f);
+ if(sy.length>1)for(let j=0;j<sy.length;j++){if(tok!==RT)return;lit((x,k)=>x.classList.toggle('on',k===j));
+  const t0=Date.now();const ok=await playRec(w.toLowerCase()+'-'+(j+1))||await play(AU(w)+'-'+(j+1)+'.mp3')||await speak(sy[j].toLowerCase());const left=(ok?350:800)-(Date.now()-t0);if(left>0)await sleep(left)}
+ if(tok!==RT)return;lit(x=>x.classList.add('on'));await sayWord(i);await sleep(400);if(tok===RT)lit(x=>x.classList.remove('on'))}
 const sayBtn=t=>V?`<button class="say" data-act="say" data-v="${t}">Сонсох</button>`:'';
 
 const lamb=(c='')=>`<svg class="lamb ${c}" viewBox="0 0 120 110" aria-hidden="true"><g fill="#fff" stroke="#e3dccb" stroke-width="2"><circle cx="40" cy="60" r="20"/><circle cx="62" cy="52" r="22"/><circle cx="84" cy="62" r="19"/><circle cx="60" cy="74" r="20"/><circle cx="36" cy="44" r="14"/></g><rect x="44" y="86" width="8" height="18" rx="4" fill="#3a2a24"/><rect x="72" y="86" width="8" height="18" rx="4" fill="#3a2a24"/><ellipse cx="22" cy="58" rx="17" ry="20" fill="#3a2a24"/><ellipse cx="6" cy="48" rx="9" ry="5" fill="#3a2a24" transform="rotate(-25 6 48)"/><ellipse cx="34" cy="40" rx="9" ry="5" fill="#3a2a24" transform="rotate(25 34 40)"/><circle cx="16" cy="54" r="4" fill="#fff"/><circle cx="28" cy="54" r="4" fill="#fff"/><circle cx="17" cy="55" r="2" fill="#111"/><circle cx="29" cy="55" r="2" fill="#111"/><path d="M17 68 Q22 72 27 68" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="11" cy="64" r="3" fill="#ff8fa3" opacity=".8"/><circle cx="33" cy="64" r="3" fill="#ff8fa3" opacity=".8"/></svg>`;
@@ -249,10 +272,13 @@ function vAbc(){
  <div class="abc">${A.map((a,j)=>`<button class="${j===i?'on':''} ${(S.p.m[a[0]]||0)>=2?'m':''}" data-act="aset" data-v="${j}" aria-label="${a[0]} үсэг">${a[0]}</button>`).join('')}</div>
  <p class="note">★ тэмдэгтэй үсгийг «Үсэг таних» тоглоомд 2 удаа анхны оролдлогоор зөв хариулсан гэсэн үг.</p></div>`
 }
+function recUI(i){const R=S.rec,keys=recKeys(i),has=keys.every(k=>REC.has(k));
+ if(R&&R.i===i){const on=MR&&MR.state==='recording';return `<div class="recp">${R.err?'<b>Микрофон нээгдсэнгүй. Утасны апп эсвэл хөтөч дээр микрофоны зөвшөөрөл өгнө үү.</b>':`<b>${R.k+1}/${keys.length}: «${recLabel(i,R.k)}» гэж уншина уу</b>`}<button class="recb ${on?'on':''}" data-act="recgo">${on?'■ Болсон':'● Бичих'}</button><button class="alt" data-act="recx">Болих</button></div>`}
+ if(!canRec)return'';return `<button class="alt" data-act="rec" data-v="${i}">${has?'Дахин бичих':'Миний дуугаар бичих'}</button>${has?`<button class="alt" data-act="recdel" data-v="${i}">Бичлэг устгах</button>`:''}`}
 function vWords(){
- const i=S.wi,d=i==null?'':`<div class="stage wd" id="wd"><div class="pic emo">${W[i][1]}</div><div class="syl">${capS(W[i][2]).map(s=>`<span>${s}</span>`).join('<i>-</i>')}</div><p class="claps">${W[i][2].length} үе · ${'👏'.repeat(W[i][2].length)}</p><button class="say" data-act="w" data-v="${i}">Дахин унших</button></div>`;
+ const i=S.wi,d=i==null?'':`<div class="stage wd" id="wd"><div class="pic emo">${W[i][1]}</div><div class="syl">${capS(W[i][2]).map((s,j)=>`<span class="${S.rec&&S.rec.i===i&&(j===S.rec.k||S.rec.k>=W[i][2].length||W[i][2].length===1)?'on':''}">${s}</span>`).join('<i>-</i>')}</div><p class="claps">${W[i][2].length} үе · ${'👏'.repeat(W[i][2].length)}</p><div class="row"><button class="say" data-act="w" data-v="${i}">Дахин унших</button>${recUI(i)}</div></div>`;
  return `<div class="play"><div class="ask">${lamb()}<div class="bub">${i==null?'Зурган дээр дараарай. Үе бүр гэрэлтэхэд нэг алга ташаад чангаар уншаарай!':'Гэрэлтэж буй үеийг уншаад алга ташаарай!'}</div></div>${d}
- ${Object.keys(GROUPS).map(g=>`<h3 class="gh">${g}</h3><div class="words">${WG.filter(x=>x[0]===g).map(([_,i])=>`<button data-act="w" data-v="${i}"><span class="emo">${W[i][1]}</span><span>${capS(W[i][2]).join('-')}</span></button>`).join('')}</div>`).join('')}</div>`
+ ${Object.keys(GROUPS).map(g=>`<h3 class="gh">${g}</h3><div class="words">${WG.filter(x=>x[0]===g).map(([_,i])=>`<button data-act="w" data-v="${i}"><span class="emo">${W[i][1]}</span><span>${capS(W[i][2]).join('-')}</span>${REC.has(W[i][0].toLowerCase())?'<small class="mine">миний дуу</small>':''}</button>`).join('')}</div>`).join('')}</div>`
 }
 function vPlay(hop){
  const r=S.r,q=r.q;let ask='',stage='',opts='';const done=q.ok!=null||q.lock;
@@ -292,7 +318,8 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)re
  else if(a==='aset'){S.ai=+v;render();say(A[S.ai][0]+'. '+A[S.ai][1])}
  else if(a==='ab'){S.ai=(S.ai+ +v+A.length)%A.length;render()}
  else if(a==='lv'){S.p.lv=+v;save();render()}
- else if(a==='w'){S.wi=+v;render();readWord(+v);const d=$('wd');if(d&&d.getBoundingClientRect().top<0||d&&d.getBoundingClientRect().top>innerHeight/2)d.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(a==='rec'){RT++;S.rec={i:+v,k:0};render()}else if(a==='recgo')recGo();else if(a==='recx'){if(MR&&MR.state==='recording'){MR.onstop=null;MR.stop()}S.rec=null;render()}else if(a==='recdel')recDel(+v);
+ else if(a==='w'){if(S.rec)return;S.wi=+v;render();readWord(+v);const d=$('wd');if(d&&d.getBoundingClientRect().top<0||d&&d.getBoundingClientRect().top>innerHeight/2)d.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(a==='rst'){S.cf=1;render()}else if(a==='rno'){S.cf=0;render()}
  else if(a==='ryes'){S.p={s:0,m:{},lv:S.p.lv};S.cf=0;save();render()}
  else if(a==='say')say(v)});
@@ -300,7 +327,7 @@ $('homeBtn').addEventListener('click',()=>{S.view='home';S.cf=0;render()});
 addEventListener('keydown',e=>{if(S.view==='abc'&&/Arrow(Left|Right)/.test(e.key)){S.ai=(S.ai+(e.key==='ArrowRight'?1:-1)+A.length)%A.length;render()}
  if(S.view==='play'&&/^[1-4]$/.test(e.key)&&S.r.q.o&&+e.key<=S.r.q.o.length)choose(+e.key-1)});
 
-function start(d){S=d&&d.view?d:{view:'home',p:load(),ai:0,r:null};S.p.lv=S.p.lv||10;if(S.view==='play'&&S.r&&S.r.q.lock)next();else render()}
+function start(d){S=d&&d.view?d:{view:'home',p:load(),ai:0,r:null};S.p.lv=S.p.lv||10;S.rec=null;if(S.view==='play'&&S.r&&S.r.q.lock)next();else render()}
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
