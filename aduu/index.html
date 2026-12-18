@@ -4,167 +4,198 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Адууны бүртгэл</title>
-<meta name="claude:search" content="Адууны сүргийн бүртгэл: адуу бүрийг зурагтай нь бүртгэж, эх, эцэг, сүргийн азаргыг холбоно. Нас жил бүр автоматаар нэмэгдэж унага, даага, шүдлэн, хязаалан, соёолон гэж ангилагдана. Сүрэг бүрийн гүүнүүдийн унагалалт, нийт тоолго, урагийн мод харагдана. Horse herd registry with photos, pedigree and family tree.">
-<meta name="theme-color" content="#0b3d91">
+<meta name="claude:search" content="Адууны сүргийн бүртгэл: эхлээд азаргаа бүртгээд, түүний сүргийн гүү, гүү бүрээс төрсөн унагыг дор нь бүртгэнэ. Нас жил бүр автоматаар нэмэгдэж унага, даага, шүдлэн, хязаалан, соёолон гэж ангилагдана. Жилийн тооллогын тайлан сүрэг бүрээр хүснэгтээр гарна, адуу бүр зурагтай, эх эцэг, үр удамтай. Horse herd registry and yearly livestock count.">
+<meta name="theme-color" content="#8f1d21">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=PT+Sans:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0a1226);--ink:light-dark(#0e1a33,#e9eefb);--mut:light-dark(#5b6782,#9aa6c2);
---blue:#0b3d91;--blue2:light-dark(#e8eefb,#14214a);--line:light-dark(#d9e0ee,#26335c);
---gold:#f2a900;--card:light-dark(#ffffff,#101b38);--m:#2f6fe0;--f:#d6457a;--bad:#c0392b}
+--bg:light-dark(#ffffff,#150c0e);--ink:light-dark(#22120f,#f6ecea);--mut:light-dark(#7a6660,#b8a29e);
+--red:#8f1d21;--red2:light-dark(#8f1d21,#e0565c);--tint:light-dark(#f8eeeb,#2a191c);--line:light-dark(#ecdcd7,#3e2a2e);
+--gold:#e8a917;--card:light-dark(#ffffff,#1e1215);--m:#2f6fe0;--f:#d6457a;--bad:#c0392b;--ok:#2e7d4f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "PT Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.hn,.num,nav a,.btn{font-family:Montserrat,system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-header{background:var(--blue);color:#fff;position:relative;overflow:hidden}
-header svg.hills{position:absolute;inset:auto 0 0 0;width:100%;height:56px;opacity:.22}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:18px 0 8px;position:relative}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:800;flex:1 1 auto}
-h1 small{display:block;font-size:15px;font-weight:400;opacity:.8;margin-top:6px}
-.yr{display:flex;align-items:center;gap:8px;font-size:15px}
-.yr select{background:#ffffff22;border:1px solid #ffffff55;border-radius:10px;padding:8px 10px;color:#fff;min-height:44px}
+header{background:var(--red);color:#fff}
+header .wrap{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-top:16px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:12px;flex:1 1 auto}
+.logo svg{width:46px;height:46px;flex:none}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+h1 small{display:block;font:15px/1.3 "PT Sans",sans-serif;opacity:.85;margin-top:4px}
+.yr{display:flex;align-items:center;gap:8px}
+.yr select{background:#0003;border:1px solid #fff6;border-radius:999px;padding:8px 14px;color:#fff;min-height:44px;font-weight:700}
 .yr select option{color:#000}
-.add{background:var(--gold);color:#1a1200;border:0;border-radius:12px;padding:0 18px;min-height:46px;font-weight:700}
-nav{display:flex;gap:4px;overflow-x:auto;position:relative;padding-top:6px}
-nav a{color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:500;white-space:nowrap;opacity:.85}
-nav a.on{background:var(--bg);color:var(--ink);opacity:1}
-main{padding:20px 0 60px}
-.banner{background:var(--blue2);border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:15px}
-h2{font-size:clamp(22px,3.4vw,30px);line-height:1.1;margin:8px 0 14px}
-h3{font-size:18px;margin:18px 0 10px}
+.orn{height:10px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,var(--red) 14px 18px,var(--gold) 18px 32px,transparent 32px 36px),var(--red)}
+nav{display:flex;gap:6px}
+nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:8px;min-height:44px}
+nav a.on{background:var(--gold);color:#2a1500}
+nav svg{width:20px;height:20px}
+@media(max-width:760px){
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--red);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -2px 10px #0003}
+ nav a{flex:1;flex-direction:column;gap:2px;padding:6px 4px;font-size:12px;border-radius:12px;justify-content:center}
+}
+@media(min-width:761px){body{padding-bottom:0}}
+main{padding:22px 0 50px}
+.banner{background:var(--tint);border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:15px}
+h2{font-size:clamp(24px,3.6vw,34px);line-height:1.1;margin:4px 0 14px;font-weight:800}
+h3{font-size:18px;margin:26px 0 10px;font-weight:800}
 .mut{color:var(--mut)}
-.big{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:16px;margin-bottom:18px}
-@media(max-width:700px){.big{grid-template-columns:minmax(0,1fr)}}
-.total{background:var(--blue);color:#fff;border-radius:18px;padding:20px}
-.total b{display:block;font-size:clamp(56px,10vw,88px);line-height:1;font-weight:800}
-.total .gold{color:var(--gold);font-weight:700}
-.bars{display:grid;gap:8px;align-content:center}
-.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
-.bar i{display:block;height:22px;background:var(--blue2);border-radius:6px;overflow:hidden}
-.bar i span{display:block;height:100%;background:var(--blue);border-radius:6px}
-.bar.g i span{background:var(--gold)}
-.bar b{text-align:end}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.herd-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
-.ph{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--blue2);flex:none;display:block}
-.ph.s{width:40px;height:40px;border-radius:10px}
-.ph.l{width:72px;height:72px}
-.hn{font-weight:700;line-height:1.2}
-.lab{font-size:14px;color:var(--mut)}
-.mare{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.mare .who{flex:1;cursor:pointer}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px 4px 4px;font-size:14px;cursor:pointer;min-height:36px}
-.chip img{width:28px;height:28px;border-radius:50%;object-fit:cover}
-.chip.foal{border-color:var(--gold)}
-.sm{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;min-height:40px;font-size:14px}
-.sm.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
-.sm.gold{background:var(--gold);color:#1a1200;border-color:var(--gold)}
-.sm.bad{color:var(--bad)}
-.tag{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--blue2)}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:6px}
+.btn{border:0;border-radius:12px;padding:0 18px;min-height:46px;font-weight:600;font-size:15px;background:var(--tint);color:var(--ink);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.btn.pri{background:var(--red);color:#fff}
+.btn.gold{background:var(--gold);color:#2a1500}
+.btn.bad{color:var(--bad)}
+.btn.s{min-height:40px;padding:0 12px;font-size:14px}
+.ph{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--tint);flex:none;display:block}
+.ph.s{width:42px;height:42px;border-radius:10px}
+.sx{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;flex:none}
+.sx.m{background:var(--m)}.sx.f{background:var(--f)}
+.lab{font-size:15px;color:var(--mut)}
+.hn{font-weight:600;line-height:1.25}
+/* stallion cards */
+.studs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.stud{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;text-align:start;padding:0;display:flex;flex-direction:column}
+.stud img{width:100%;aspect-ratio:2/1;object-fit:cover;background:var(--tint);display:block}
+.stud .b{padding:14px 16px 16px}
+.stud .hn{font-size:20px;font-weight:800}
+.nums{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
+.nums div{display:grid}.nums b{font:800 24px/1 Montserrat,sans-serif}.nums span{font-size:13px;color:var(--mut)}
+.nums .g b{color:var(--red2)}
+.addstud{border:2px dashed var(--line);background:none;border-radius:20px;min-height:220px;display:grid;place-items:center;font:700 18px Montserrat,sans-serif;color:var(--red2);cursor:pointer}
+/* herd page */
+.back{background:none;border:0;color:var(--red2);font-weight:700;padding:8px 0;min-height:44px;font-size:16px}
+.hero{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center;background:var(--tint);border-radius:20px;padding:16px;margin-bottom:18px}
+.hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--card)}
+@media(max-width:600px){.hero{grid-template-columns:96px minmax(0,1fr);gap:14px}.hero h2{font-size:22px}}
+.hero .btn:not(.gold){background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.steps div{background:var(--card);border-radius:12px;padding:8px 10px;display:grid}
+.steps b{font:800 26px/1.1 Montserrat,sans-serif}.steps span{font-size:13px;color:var(--mut)}
+.steps .ok b{color:var(--ok)}.steps .no b{color:var(--bad)}
+@media(max-width:600px){.steps{grid-column:1/-1}}
+.mare{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.mare .who{flex:1 1 180px;display:flex;gap:10px;align-items:center;cursor:pointer}
+.mare .act{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px 3px 3px;font-size:14px;cursor:pointer;min-height:38px}
+.chip img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.chip.foal{border-color:var(--gold);border-width:2px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--tint)}
 .tag.no{background:#c0392b22;color:var(--bad)}
-.sum{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.grp{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px 12px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){.grp{grid-template-columns:minmax(0,1fr)}}
+/* report */
+.kpi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-bottom:8px}
+@media(max-width:760px){.kpi{grid-template-columns:minmax(0,1fr)}}
+.tot{background:var(--red);color:#fff;border-radius:20px;padding:20px}
+.tot b{display:block;font:800 clamp(60px,10vw,92px)/1 Montserrat,sans-serif}
+.tot .d{color:var(--gold);font-weight:700}
+.sent{font-size:19px;line-height:1.5;align-self:center}
+.sent b{color:var(--red2)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;text-align:end;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:start;white-space:normal}
+thead th{font:600 13px Montserrat,sans-serif;color:var(--mut);background:var(--tint)}
+tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+td.z{color:var(--mut)}
+.pct{display:inline-block;width:60px;height:8px;border-radius:4px;background:var(--tint);vertical-align:middle;margin-inline-start:6px;overflow:hidden}
+.pct i{display:block;height:100%;background:var(--ok)}
+/* list */
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .tools input,.tools select{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px}
 .tools input{flex:1 1 220px}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
 .row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;text-align:start;width:100%}
 .row.gone{opacity:.55}
-.sx{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;flex:none}
-.sx.m{background:var(--m)}.sx.f{background:var(--f)}
 /* detail */
-.back{background:none;border:0;color:var(--blue);font-weight:600;padding:8px 0;min-height:44px}
-:root[data-theme=dark] .back{color:#8fb0ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .back{color:#8fb0ff}}
-.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
 @media(max-width:760px){.det{grid-template-columns:minmax(0,1fr)}}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;background:var(--blue2);aspect-ratio:4/3}
-.gal>div{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;background:var(--tint);aspect-ratio:4/3}
+.gal>div{flex:0 0 100%;scroll-snap-align:start}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
-.gal .ph0{display:grid;place-items:center;height:100%;color:var(--mut)}
+.gal .ph0{display:grid;place-items:center;height:100%}
 .galbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .thumbs{display:flex;gap:6px;flex-wrap:wrap}
 .thumbs img{width:52px;height:52px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
 .thumbs img.main{border-color:var(--gold)}
 dl.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12px 0}
-dl.facts dt{color:var(--mut)}dl.facts dd{margin:0;font-weight:500}
-.lnk{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0;font-weight:600}
+dl.facts dt{color:var(--mut)}dl.facts dd{margin:0;font-weight:700}
+.lnk{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0;font-weight:700}
 .ped{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center}
 .ped .col{display:grid;gap:8px}
 .pn{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px;background:var(--card);cursor:pointer;display:flex;gap:6px;align-items:center;min-height:44px}
 .pn.u{color:var(--mut);cursor:default;border-style:dashed}
 .pn .s{font-size:12px;color:var(--mut)}
-/* tree */
 .tree,.tree ul{list-style:none;margin:0;padding:0}
-.tree ul{margin-left:22px;border-left:2px solid var(--line);padding-left:0}
+.tree ul{margin-left:22px;border-left:2px solid var(--line)}
 .tree li{position:relative;padding:5px 0 5px 18px}
 .tree ul>li::before{content:"";position:absolute;left:0;top:28px;width:16px;border-top:2px solid var(--line)}
 .tree>li{padding-left:0}
 .tn{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 10px 5px 5px;cursor:pointer;max-width:100%}
-.tn.root{border-color:var(--gold);border-width:2px}
 .tn.gone{opacity:.55}
-.tn .mm{font-size:12px;color:var(--mut)}
-.tog{border:0;background:var(--blue2);border-radius:8px;width:30px;height:30px;margin-left:6px;vertical-align:middle}
+.tn .mm{font-size:12px;color:var(--mut);display:block}
 /* modal */
-.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;z-index:10}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;z-index:10}
 .modal.on{display:flex}
-.sheet{background:var(--bg);border-radius:18px;padding:18px;width:min(640px,100%);margin:auto 0}
-.sheet h2{margin-top:0}
+.sheet{background:var(--bg);border-radius:20px;padding:20px;width:min(640px,100%);margin:auto 0;border-top:8px solid var(--red)}
+.sheet h2{margin-top:0;font-size:26px}
 .frm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .frm label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .frm .full{grid-column:1/-1}
 .frm input,.frm select,.frm textarea{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px;min-height:44px;font-size:16px;color:var(--ink)}
+.ctx{background:var(--tint);border-radius:12px;padding:10px 12px;font-size:15px}
 .seg{display:flex;gap:6px}
 .seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:10px;min-height:44px;cursor:pointer;color:var(--ink)}
 .seg input{min-height:0}
-.acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
-.acts .sm{min-height:46px;padding:0 18px;font-size:16px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.acts.r{justify-content:flex-end}
 .prev{display:flex;gap:6px;flex-wrap:wrap}
 .prev img{width:56px;height:56px;object-fit:cover;border-radius:8px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;display:none;max-width:90vw}
-.empty{text-align:center;padding:40px 16px;border:2px dashed var(--line);border-radius:18px}
-.empty b{display:block;font-size:22px;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;display:none;max-width:90vw}
+.empty{text-align:center;padding:40px 16px;border:2px dashed var(--line);border-radius:20px}
+.empty b{display:block;font:800 22px Montserrat,sans-serif;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 @media(prefers-reduced-motion:no-preference){.gal{scroll-behavior:smooth}}
+@media print{header,nav,.noprint,.banner{display:none!important}body{padding:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.pct{display:none}thead th{font-size:11px}}
 </style>
 </head>
 <body>
 <header>
-<svg class="hills" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56V38l120-20 110 16 150-30 160 26 120-14 170 22 140-28 230 30v16z" fill="#fff"/></svg>
 <div class="wrap">
-<div class="top">
-<h1>Адууны бүртгэл<small id="sub">Сүрэг, тоолго, урагийн мод</small></h1>
-<div class="yr"><span>Он</span><select id="year" aria-label="Он"></select></div>
-<button class="add" id="addBtn" type="button">+ Адуу нэмэх</button>
-</div>
+<div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e8a917"/><path fill="#8f1d21" transform="translate(9 7) scale(.72)" d="M22 58c1-9 3-15 1-21-3-2-8-2-11-5-2-2-1-5 1-7l9-9c2-6 6-9 10-10l2-4 3 4c8 2 14 9 15 19 1 9 0 21 0 33z"/></svg>
+<h1>Адууны бүртгэл<small id="sub">Азарга, гүү, унага</small></h1></div>
 <nav id="nav">
-<a href="#toolgo" data-v="toolgo">Тоолго</a>
-<a href="#sureg" data-v="sureg">Сүрэг</a>
-<a href="#aduu" data-v="aduu">Бүх адуу</a>
-<a href="#urag" data-v="urag">Урагийн мод</a>
+<a href="#azarga" data-v="azarga"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 21c.3-3 1-5 .3-7-1-.7-2.7-.7-3.7-1.7-.7-.7-.3-1.7.3-2.3l3-3c.7-2 2-3 3.4-3.4L11 2l1 1.4c2.7.6 4.7 3 5 6.3.4 3 0 7 0 11.3z"/></svg>Азарга адуу</a>
+<a href="#toollogo" data-v="toollogo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></svg>Тооллого</a>
+<a href="#aduu" data-v="aduu"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>Бүх адуу</a>
 </nav>
+<div class="yr"><select id="year" aria-label="Он"></select></div>
 </div>
+<div class="orn"></div>
 </header>
 <main class="wrap"><div id="banner"></div><div id="view"><p class="mut">Ачааллаж байна…</p></div></main>
-
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast" role="status"></div>
-
 <script>
 {
 /* ---------- state ---------- */
 const NOW = new Date().getFullYear();
 const S = {mode:'', horses:new Map(), urls:new Map(), canPhoto:false, loaded:false};
-const st = {view:'toolgo', detail:null, root:'', q:'', fc:'', fs:'alive', Y:NOW};
+const st = {view:'azarga', herd:null, detail:null, q:'', fc:'', fs:'alive', Y:NOW, tree:false};
 const $ = i => document.getElementById(i);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid = () => 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const toast = (t, ms = 2600) => { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', ms); };
 
 const COLORS = ['хээр','зээрд','хүрэн','хар','цагаан','бор','саарал','шарга','хонгор','халтар','улаан','цавьдар','алаг','хул','бор халзан','хээр халзан','зээрд халзан','хар халзан','улаан халзан','саарал алаг'];
@@ -174,6 +205,9 @@ const CLS = ['азарга','гүү','морь','үрээ','байдас','да�
 
 /* ---------- horse logic ---------- */
 const H = id => id ? S.horses.get(id) : null;
+const all = () => [...S.horses.values()];
+const nm = h => h ? (h.name || '(нэргүй ' + (h.color || '') + ')') : '';
+const cmp = (a, b) => nm(a).localeCompare(nm(b), 'mn', {numeric:true});
 const age = (h, Y = st.Y) => Y - (+h.birthYear || Y);
 const existsAt = (h, Y = st.Y) => (+h.birthYear || 0) <= Y && (h.status === 'alive' || !h.status || (+h.statusYear || 9999) > Y);
 function cls(h, Y = st.Y) {
@@ -192,19 +226,17 @@ function label(h, Y = st.Y) {
   return c + ' · ' + a + ' настай';
 }
 const sexOf = h => h.sex === 'f' ? 'эм' : 'эр';
-const nm = h => h ? (h.name || '(нэргүй ' + (h.color || '') + ')') : '';
-const kids = id => [...S.horses.values()].filter(k => k.motherId === id || k.fatherId === id).sort((a, b) => (a.birthYear - b.birthYear) || cmp(a,b));
-const all = () => [...S.horses.values()];
-const cmp = (a, b) => nm(a).localeCompare(nm(b), 'mn', {numeric:true});
+const kids = id => all().filter(k => k.motherId === id || k.fatherId === id).sort((a, b) => (a.birthYear - b.birthYear) || cmp(a, b));
 const isStud = h => h && h.sex === 'm' && !h.gelded && age(h) >= 3 && existsAt(h);
-const isHead = h => isStud(h) && (age(h) >= 5 || all().some(x => x.herdId === h.id && x.id !== h.id && existsAt(x)));
-const heads = () => all().filter(isHead).sort((a, b) => cmp(a,b));
-const herdOf = h => h.herdId && H(h.herdId) ? h.herdId : '';
+const isHead = h => isStud(h) && (h.stallion || all().some(x => x.herdId === h.id && x.id !== h.id && existsAt(x)));
+const heads = () => all().filter(isHead).sort(cmp);
+const members = s => all().filter(h => h.herdId === s.id && h.id !== s.id && existsAt(h));
+const loose = () => { const hs = heads(); return all().filter(h => existsAt(h) && !hs.some(s => s.id === h.id || s.id === h.herdId)); };
 
-const HORSE_SVG = c => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${c}22"/><path fill="${c}" d="M22 58c1-9 3-15 1-21-3-2-8-2-11-5-2-2-1-5 1-7l9-9c2-6 6-9 10-10l2-4 3 4c8 2 14 9 15 19 1 9 0 21 0 33z"/></svg>`);
-const PH_M = HORSE_SVG('#2f6fe0'), PH_F = HORSE_SVG('#d6457a');
-const photo = h => (h && h.photos && h.photos[0] && url(h.photos[0])) || (h && h.sex === 'f' ? PH_F : PH_M);
+const HORSE_SVG = (c, bg) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${bg}"/><path fill="${c}" transform="translate(12 10) scale(.7)" d="M22 58c1-9 3-15 1-21-3-2-8-2-11-5-2-2-1-5 1-7l9-9c2-6 6-9 10-10l2-4 3 4c8 2 14 9 15 19 1 9 0 21 0 33z"/></svg>`);
+const PH_M = HORSE_SVG('#8f1d21', '#f3e2dc'), PH_F = HORSE_SVG('#c0577a', '#f6e4ea');
 const url = id => S.mode === 'cloud' ? '/_blob/' + encodeURIComponent(id) : (S.urls.get(id) || '');
+const photo = h => (h && h.photos && h.photos[0] && url(h.photos[0])) || (h && h.sex === 'f' ? PH_F : PH_M);
 
 /* ---------- storage: cloud (db + assets) or this device (IndexedDB) ---------- */
 let db = null, assets = null, idb = null;
@@ -293,190 +325,212 @@ async function dropPhoto(id) {
   try { if (S.mode === 'cloud') { if (assets) await assets.delete(id); } else if (idb) await tx('photos', 'readwrite', s => s.delete(id)); } catch (e) {}
 }
 
+
+
 /* ---------- views ---------- */
 const V = $('view');
+let listRows = [];
 function render() {
-  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === st.view && !st.detail));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === st.view));
   $('sub').textContent = st.Y + ' оны байдлаар' + (S.mode === 'local' ? ' · энэ төхөөрөмжид' : '');
   fillYears();
   if (!S.loaded) return;
   if (st.detail && H(st.detail)) return V.innerHTML = vDetail(H(st.detail));
   st.detail = null;
-  V.innerHTML = ({toolgo:vCount, sureg:vHerds, aduu:vList, urag:vTree}[st.view] || vCount)();
+  if (st.view === 'azarga' && st.herd && H(st.herd)) return V.innerHTML = vHerd(H(st.herd));
+  st.herd = null;
+  V.innerHTML = ({azarga:vStuds, toollogo:vReport, aduu:vList}[st.view] || vStuds)();
 }
 function fillYears() {
   const sel = $('year'), min = Math.min(NOW - 10, ...all().map(h => +h.birthYear || NOW));
-  const want = [];
-  for (let y = NOW + 1; y >= min; y--) want.push(y);
-  if (sel.options.length !== want.length) sel.innerHTML = want.map(y => `<option value="${y}">${y}</option>`).join('');
+  const want = []; for (let y = NOW + 1; y >= min; y--) want.push(y);
+  if (sel.options.length !== want.length) sel.innerHTML = want.map(y => `<option value="${y}">${y} он</option>`).join('');
   sel.value = st.Y;
 }
-const emptyBox = () => `<div class="empty"><b>Одоогоор адуу бүртгээгүй байна</b><p class="mut">Эхлээд азаргаа, дараа нь гүүнүүдээ нэмээрэй. Гүү бүрээс төрсөн унагыг «Унага +» товчоор бүртгэнэ.</p><div class="acts" style="justify-content:center"><button class="add" data-act="new">+ Адуу нэмэх</button><button class="sm" data-act="demo">Туршилтын бүртгэл үүсгэх</button></div></div>`;
+const chip = (k, extra = '') => `<span class="chip ${extra}" data-open="${esc(k.id)}"><img src="${esc(photo(k))}" alt="">${esc(nm(k))} <span class="mut">${esc(label(k))}</span></span>`;
 
-function vCount() {
-  const live = all().filter(h => existsAt(h));
-  if (!S.horses.size) return emptyBox();
-  const n = {}; CLS.forEach(c => n[c] = 0); live.forEach(h => n[cls(h)]++);
-  const mx = Math.max(1, ...Object.values(n));
-  const mares = live.filter(h => cls(h) === 'гүү');
-  const foals = live.filter(h => age(h) === 0);
-  const gone = all().filter(h => h.status && h.status !== 'alive' && +h.statusYear === st.Y);
-  const m = live.filter(h => h.sex === 'm').length;
-  return `<div class="big">
-  <div class="total"><span>${st.Y} онд нийт</span><b>${live.length}</b><span>адуу · ${m} эр, ${live.length - m} эм</span>
-  <p style="margin:14px 0 0">${mares.length} гүүнээс <span class="gold">${foals.length} унага</span> төрсөн${gone.length ? ` · ${gone.length} хорогдсон/зарагдсан` : ''}</p></div>
-  <div class="bars">${CLS.map(c => `<div class="bar ${c === 'унага' ? 'g' : ''}"><span>${c[0].toUpperCase() + c.slice(1)}</span><i><span style="width:${n[c] / mx * 100}%"></span></i><b>${n[c]}</b></div>`).join('')}</div></div>
-  <h3>Насны бүлгээр</h3>
-  <div class="bars">${ageRows(live)}</div>
-  <h3>Сүрэг бүрээр</h3>
-  <div class="grid">${heads().map(s => { const mem = live.filter(h => h.herdId === s.id); const mr = mem.filter(h => cls(h) === 'гүү'); const fl = mem.filter(h => age(h) === 0);
-    return `<div class="card herd-h" data-open="${esc(s.id)}" style="cursor:pointer"><img class="ph" src="${esc(photo(s))}" alt=""><div><div class="hn">${esc(nm(s))}</div><div class="lab">${mem.length + 1} адуу · ${mr.length} гүү · ${fl.length} унага</div></div></div>`; }).join('') || '<p class="mut">Азарга бүртгэгдээгүй байна.</p>'}</div>${demoBar()}`;
-}
-const demoBar = () => { const d = all().filter(h => h.demo).length; return d ? `<div class="card" style="margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1">Одоо харагдаж буй ${d} адуу бол туршилтын өгөгдөл. Өөрийн адуугаа оруулахын өмнө устгаарай.</span><button class="sm bad" data-act="undemo">Туршилтын өгөгдлийг устгах</button></div>` : ''; };
-function ageRows(live) {
-  const g = {}; live.forEach(h => { const a = Math.min(age(h), 5); g[a] = (g[a] || 0) + 1; });
-  const mx = Math.max(1, ...Object.values(g));
-  return [0, 1, 2, 3, 4, 5].map(a => `<div class="bar"><span>${a < 5 ? AGES[a] : 'их нас'}</span><i><span style="width:${(g[a] || 0) / mx * 100}%"></span></i><b>${g[a] || 0}</b></div>`).join('');
-}
-
-function vHerds() {
-  if (!S.horses.size) return emptyBox();
-  const live = all().filter(h => existsAt(h));
+/* Азарга адуу: list of stallions */
+function vStuds() {
   const hs = heads();
-  const cards = hs.map(s => herdCard(s, live.filter(h => h.herdId === s.id && h.id !== s.id)));
-  const loose = live.filter(h => !hs.some(s => s.id === h.id) && !hs.some(s => s.id === h.herdId));
-  if (loose.length) cards.push(herdCard(null, loose));
-  return `<h2>Сүрэг</h2><p class="mut">Гүү бүрийн ${st.Y} оны унагалалт. «Унага +» дарж шинэ унага бүртгэнэ, унагалаагүй бол «Сувай» гэж тэмдэглэнэ.</p><div class="grid">${cards.join('')}</div>`;
+  if (!S.horses.size) return `<div class="empty"><b>Эхлээд азаргаа бүртгэнэ үү</b><p class="mut">Азарга бүрийн дор түүний гүүнүүд, гүү бүрийн дор унага нь бүртгэгдэнэ.</p><div class="acts" style="justify-content:center"><button class="btn gold" data-act="newstud">+ Азарга бүртгэх</button><button class="btn" data-act="demo">Туршилтын бүртгэл үүсгэх</button></div></div>`;
+  const lo = loose();
+  return `<div class="head"><h2>Азарга адуу</h2><button class="btn gold" data-act="newstud">+ Азарга бүртгэх</button></div>
+  <p class="mut" style="margin-top:0">Азарга дээр дарж сүргийнх нь гүү, унагыг бүртгэнэ.</p>
+  <div class="studs">${hs.map(s => { const m = members(s); const mares = m.filter(h => cls(h) === 'гүү'); const foals = m.filter(h => age(h) === 0);
+    return `<button class="stud" data-herd="${esc(s.id)}"><img src="${esc(photo(s))}" alt=""><div class="b"><div class="hn">${esc(nm(s))}</div><div class="lab">${esc(label(s))}${s.color ? ' · ' + esc(s.color) : ''}</div>
+    <div class="nums"><div><b>${mares.length}</b><span>гүү</span></div><div class="g"><b>${foals.length}</b><span>${st.Y} оны унага</span></div><div><b>${m.length + 1}</b><span>нийт адуу</span></div></div></div></button>`; }).join('')}
+    <button class="addstud" data-act="newstud">+ Азарга бүртгэх</button></div>
+  ${lo.length ? `<h3>Сүрэгт хамаарахгүй адуу (${lo.length})</h3><p class="mut" style="margin-top:0">Морь, агт болон азарга сонгоогүй адуу.</p><div class="chips">${lo.sort(cmp).map(k => chip(k)).join('')}</div>` : ''}
+  ${demoBar()}`;
 }
-function herdCard(s, mem) {
-  const mares = mem.filter(h => cls(h) === 'гүү').sort((a, b) => cmp(a,b));
-  const rest = mem.filter(h => cls(h) !== 'гүү' && !(age(h) === 0 && mares.some(m => m.id === h.motherId))).sort((a, b) => a.birthYear - b.birthYear);
+const demoBar = () => { const d = all().filter(h => h.demo).length; return d ? `<div class="card noprint" style="margin-top:28px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 240px">Одоо харагдаж буй ${d} адуу бол туршилтын өгөгдөл. Өөрийн адуугаа бүртгэхийн өмнө устгаарай.</span><button class="btn bad" data-act="undemo">Туршилтын өгөгдлийг устгах</button></div>` : ''; };
+
+/* One stallion's herd */
+function vHerd(s) {
+  const m = members(s);
+  const mares = m.filter(h => cls(h) === 'гүү').sort(cmp);
+  const foalsY = k => all().filter(x => x.motherId === k.id && +x.birthYear === st.Y);
   let foaled = 0, barren = 0;
-  const rows = mares.map(m => {
-    const f = all().filter(k => k.motherId === m.id && +k.birthYear === st.Y);
-    const br = (m.barren || []).includes(st.Y);
+  const rows = mares.map(k => {
+    const f = foalsY(k), br = (k.barren || []).includes(st.Y), tot = kids(k.id).length;
     if (f.length) foaled++; else if (br) barren++;
-    return `<div class="mare"><img class="ph s" src="${esc(photo(m))}" alt=""><div class="who" data-open="${esc(m.id)}"><div class="hn">${esc(nm(m))}</div><div class="lab">${esc(label(m))}${m.color ? ' · ' + esc(m.color) : ''}</div></div>
-    ${f.map(k => `<span class="chip foal" data-open="${esc(k.id)}"><img src="${esc(photo(k))}" alt="">${esc(nm(k))}</span>`).join('')}
-    ${f.length ? '' : br ? `<button class="sm" data-act="barren" data-id="${esc(m.id)}" title="Болиулах"><span class="tag no">сувай</span></button>` : `<button class="sm gold" data-act="foal" data-id="${esc(m.id)}">Унага +</button><button class="sm" data-act="barren" data-id="${esc(m.id)}">Сувай</button>`}</div>`;
+    return `<div class="mare"><div class="who" data-open="${esc(k.id)}"><img class="ph s" src="${esc(photo(k))}" alt=""><div><div class="hn">${esc(nm(k))}</div><div class="lab">${esc(label(k))}${k.color ? ' · ' + esc(k.color) : ''}${tot ? ' · ' + tot + ' төл' : ''}</div></div></div>
+    <div class="act">${f.map(x => chip(x, 'foal')).join('')}
+    ${f.length ? '' : br ? `<button class="btn s" data-act="barren" data-id="${esc(k.id)}" title="Сувай тэмдгийг болиулах"><span class="tag no">сувай</span></button>` : `<button class="btn s gold" data-act="foal" data-id="${esc(k.id)}">+ Унага</button><button class="btn s" data-act="barren" data-id="${esc(k.id)}">Сувай</button>`}</div></div>`;
   }).join('');
-  const head = s ? `<div class="herd-h"><img class="ph l" src="${esc(photo(s))}" alt=""><div style="flex:1"><div class="hn" style="font-size:20px">${esc(nm(s))}</div><div class="lab">Сүргийн азарга · ${esc(label(s))}${s.color ? ' · ' + esc(s.color) : ''}</div></div><button class="sm" data-open="${esc(s.id)}">Харах</button></div>`
-    : `<div class="herd-h"><div><div class="hn" style="font-size:20px">Сүрэгт хамаараагүй</div><div class="lab">Морь, үрээ болон сүрэг сонгоогүй адуу</div></div></div>`;
-  return `<div class="card">${head}
-  ${mares.length ? `<div class="sum"><span class="tag">${mares.length} гүү</span><span class="tag">${foaled} унагалсан</span>${barren ? `<span class="tag no">${barren} сувай</span>` : ''}<span class="tag">${mares.length - foaled - barren} хүлээгдэж буй</span></div>` : ''}
-  ${rows}
-  ${rest.length ? `<h3 style="font-size:15px">Бусад (${rest.length})</h3><div class="sum">${rest.map(k => `<span class="chip" data-open="${esc(k.id)}"><img src="${esc(photo(k))}" alt="">${esc(nm(k))} <span class="mut">${esc(label(k))}</span></span>`).join('')}</div>` : ''}
-  ${s ? `<div class="acts" style="justify-content:flex-start"><button class="sm" data-act="new" data-herd="${esc(s.id)}" data-sex="f">+ Гүү нэмэх</button></div>` : ''}</div>`;
+  const young = m.filter(h => cls(h) !== 'гүү' && !(age(h) === 0 && mares.some(x => x.id === h.motherId)));
+  const groups = ['унага','даага','байдас','үрээ','морь','азарга'].map(c => [c, young.filter(h => cls(h) === c).sort((a, b) => (b.birthYear - a.birthYear) || cmp(a, b))]).filter(g => g[1].length);
+  const offs = all().filter(k => k.fatherId === s.id);
+  return `<button class="back" data-act="home">‹ Азарга адуу</button>
+  <div class="hero"><img src="${esc(photo(s))}" alt="" data-open="${esc(s.id)}" style="cursor:pointer">
+   <div><div class="lab">Сүргийн азарга</div><h2 style="margin:2px 0 4px">${esc(nm(s))}</h2><div class="lab">${esc(label(s))}${s.color ? ' · ' + esc(s.color) : ''} · ${esc(s.birthYear)} онд төрсөн</div>
+   <div class="acts"><button class="btn gold" data-act="newmare" data-id="${esc(s.id)}">+ Гүү нэмэх</button><button class="btn" data-act="newother" data-id="${esc(s.id)}">+ Бусад адуу</button><button class="btn" data-open="${esc(s.id)}">Азаргын мэдээлэл</button></div></div>
+   ${mares.length ? `<div class="steps" style="grid-column:1/-1"><div><b>${mares.length}</b><span>гүү</span></div><div class="ok"><b>${foaled}</b><span>унагалсан</span></div><div class="no"><b>${barren}</b><span>сувай</span></div><div><b>${mares.length - foaled - barren}</b><span>хүлээгдэж буй</span></div></div>` : ''}
+  </div>
+  <h3>Гүүнүүд ба ${st.Y} оны унага</h3>
+  ${rows || '<p class="mut">Энэ азаргад гүү бүртгээгүй байна. «+ Гүү нэмэх» дарж бүртгэнэ үү.</p>'}
+  ${groups.length ? `<h3>Сүргийн бусад адуу (${young.length})</h3>${groups.map(([c, list]) => `<div class="grp"><b>${cap(c)} · ${list.length}</b><div class="chips">${list.map(k => chip(k)).join('')}</div></div>`).join('')}` : ''}
+  <h3>Энэ азаргаас төрсөн үр төл (${offs.length})</h3>
+  ${offs.length ? `<p class="mut" style="margin-top:0">Он бүрээр. Өөр сүрэгт шилжсэн, зарагдсан адуу ч энд харагдана.</p>${byYear(offs)}
+  <div class="acts"><button class="btn" data-act="tree">${st.tree ? 'Үр удмыг хураах' : 'Ач, гучийг нь харах'}</button></div>${st.tree ? `<ul class="tree" style="margin-top:12px">${node(s, 0, new Set())}</ul>` : ''}` : '<p class="mut">Одоогоор бүртгэгдээгүй.</p>'}`;
 }
-
-function vList() {
-  if (!S.horses.size) return emptyBox();
-  const q = st.q.trim().toLowerCase();
-  const rows = all().filter(h => (st.fs === 'all' || (st.fs === 'alive' ? existsAt(h) : !existsAt(h) && +h.birthYear <= st.Y)))
-    .filter(h => !st.fc || cls(h) === st.fc)
-    .filter(h => !q || [h.name, h.color, h.mark, h.note, label(h)].join(' ').toLowerCase().includes(q))
-    .sort((a, b) => (a.birthYear - b.birthYear) || cmp(a,b));
-  listRows = rows;
-  return `<h2>Бүх адуу <span class="mut" style="font-size:18px">${rows.length}</span></h2>
-  <div class="tools"><input id="q" type="search" placeholder="Нэр, зүс, тамгаар хайх" value="${esc(st.q)}" aria-label="Хайх">
-  <select id="fc" aria-label="Ангилал"><option value="">Бүх ангилал</option>${CLS.map(c => `<option ${st.fc === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
-  <select id="fs" aria-label="Төлөв"><option value="alive" ${st.fs === 'alive' ? 'selected' : ''}>Одоо байгаа</option><option value="gone" ${st.fs === 'gone' ? 'selected' : ''}>Хорогдсон, зарсан</option><option value="all" ${st.fs === 'all' ? 'selected' : ''}>Бүгд</option></select></div>
-  <div class="list" id="list">${rows.map(h => `<button class="row ${existsAt(h) ? '' : 'gone'}" data-open="${esc(h.id)}"><img class="ph" src="${esc(photo(h))}" alt=""><span class="sx ${h.sex}" title="${sexOf(h)}"></span><span style="flex:1"><span class="hn" style="display:block">${esc(nm(h))}</span><span class="lab">${esc(label(h))} · ${esc(h.birthYear)} он${h.color ? ' · ' + esc(h.color) : ''}${existsAt(h) ? '' : ' · ' + esc(STATUS[h.status] || '')}</span></span></button>`).join('') || '<p class="mut">Олдсонгүй.</p>'}</div>`;
+function byYear(list) {
+  const g = {}; list.forEach(k => (g[k.birthYear] ||= []).push(k));
+  return Object.keys(g).sort((a, b) => b - a).map(y => `<div class="grp"><b>${y} он · ${g[y].length}</b><div class="chips">${g[y].sort(cmp).map(k => chip(k, existsAt(k) ? '' : 'gone')).join('')}</div></div>`).join('');
 }
-let listRows = [];
-
-function vTree() {
-  if (!S.horses.size) return emptyBox();
-  const roots = all().filter(h => !H(h.motherId) && !H(h.fatherId) && kids(h.id).length && (h.sex === 'm' || kids(h.id).some(k => !H(k.fatherId)))).sort((a, b) => a.birthYear - b.birthYear);
-  const r = H(st.root);
-  const list = r ? [r] : roots;
-  return `<h2>Урагийн мод</h2>
-  <div class="tools"><select id="root" aria-label="Эхлэх адуу"><option value="">Бүх үндэс (${roots.length})</option>${all().filter(h => kids(h.id).length).sort((a, b) => cmp(a,b)).map(h => `<option value="${esc(h.id)}" ${st.root === h.id ? 'selected' : ''}>${esc(nm(h))} · ${esc(label(h))}</option>`).join('')}</select></div>
-  <p class="mut">Адуу бүрийн доор түүнээс төрсөн үр төл нь харагдана. Нэр дээр дарвал дэлгэрэнгүй, ▸ дарвал мөчрийг хураана.</p>
-  ${list.length ? `<ul class="tree">${list.map(h => node(h, 0, new Set(), true)).join('')}</ul>` : '<p class="mut">Эх, эцгийг нь холбосон адуу алга. Унага бүртгэхдээ эх, эцгийг нь сонговол мод үүснэ.</p>'}`;
-}
-function node(h, d, seen, root) {
+function node(h, d, seen, pre = '') {
   if (seen.has(h.id) || d > 15) return '';
   seen = new Set(seen); seen.add(h.id);
   const ch = kids(h.id);
-  const other = k => { const o = H(h.sex === 'f' ? k.fatherId : k.motherId); return o ? (h.sex === 'f' ? 'эцэг ' : 'эх ') + nm(o) : ''; };
-  return `<li><span class="tn ${root ? 'root' : ''} ${existsAt(h) ? '' : 'gone'}" data-open="${esc(h.id)}"><img class="ph s" src="${esc(photo(h))}" alt=""><span><b class="hn" style="display:block">${esc(nm(h))} <span class="sx ${h.sex}" title="${sexOf(h)}"></span></b><span class="mm" style="display:block">${esc(h.birthYear)} · ${esc(label(h))}${h.color ? ' · ' + esc(h.color) : ''}</span></span></span>${ch.length ? `<button class="tog" data-act="tog" aria-label="Хураах">▾</button><ul>${ch.map(k => node(k, d + 1, seen).replace('<span class="mm" style="display:block">', `<span class="mm" style="display:block">${esc(other(k)) ? esc(other(k)) + ' · ' : ''}`)).join('')}</ul>` : ''}</li>`;
+  const other = k => { const o = H(h.sex === 'f' ? k.fatherId : k.motherId); return o ? (h.sex === 'f' ? 'эцэг ' : 'эх ') + nm(o) + ' · ' : ''; };
+  return `<li><span class="tn ${existsAt(h) ? '' : 'gone'}" data-open="${esc(h.id)}"><img class="ph s" src="${esc(photo(h))}" alt=""><span><b class="hn">${esc(nm(h))} <span class="sx ${h.sex}"></span></b><span class="mm">${esc(pre)}${esc(h.birthYear)} · ${esc(label(h))}</span></span></span>${ch.length ? `<ul>${ch.map(k => node(k, d + 1, seen, other(k))).join('')}</ul>` : ''}</li>`;
+}
+/* Тооллого */
+function counts(list) { const n = {}; CLS.forEach(c => n[c] = 0); list.forEach(h => n[cls(h)]++); n.total = list.length; return n; }
+function vReport() {
+  if (!S.horses.size) return vStuds();
+  const live = all().filter(h => existsAt(h));
+  const prev = all().filter(h => existsAt(h, st.Y - 1)).length;
+  const n = counts(live);
+  const rows = heads().map(s => [nm(s), counts([s, ...members(s)])]);
+  const lo = loose(); if (lo.length) rows.push(['Сүрэгт хамаарахгүй', counts(lo)]);
+  const cell = v => `<td class="${v ? '' : 'z'}">${v || '–'}</td>`;
+  const foalRows = heads().map(s => { const mares = members(s).filter(h => cls(h) === 'гүү'); const f = mares.filter(k => all().some(x => x.motherId === k.id && +x.birthYear === st.Y)).length; const b = mares.filter(k => (k.barren || []).includes(st.Y) && !all().some(x => x.motherId === k.id && +x.birthYear === st.Y)).length; return [nm(s), mares.length, f, b]; }).filter(r => r[1]);
+  const ft = foalRows.reduce((a, r) => [a[0] + r[1], a[1] + r[2], a[2] + r[3]], [0, 0, 0]);
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const gone = all().filter(h => h.status && h.status !== 'alive' && +h.statusYear === st.Y).sort(cmp);
+  const born = all().filter(h => +h.birthYear === st.Y).length;
+  const parts = CLS.filter(c => n[c]).map(c => `<b>${n[c]}</b> ${c}`);
+  const diff = live.length - prev;
+  return `<div class="head"><h2>${st.Y} оны тооллого</h2>${window.claude ? '' : '<button class="btn noprint" data-act="print">Хэвлэх</button>'}</div>
+  <div class="kpi"><div class="tot"><span>Нийт адуу</span><b>${live.length}</b><span>${st.Y - 1} онтой харьцуулахад <span class="d">${diff >= 0 ? '+' : ''}${diff}</span></span></div>
+  <p class="sent">${parts.join(', ')}.<br>Энэ жил <b>${born}</b> унага төрж, <b>${gone.length}</b> адуу зарагдсан эсвэл хорогдсон.</p></div>
+  <h3>Сүрэг бүрээр</h3>
+  <div class="scroll"><table><thead><tr><th>Азарга</th>${CLS.map(c => `<th>${cap(c)}</th>`).join('')}<th>Нийт</th></tr></thead>
+  <tbody>${rows.map(([name, c]) => `<tr><td>${esc(name)}</td>${CLS.map(k => cell(c[k])).join('')}<td><b>${c.total}</b></td></tr>`).join('')}</tbody>
+  <tfoot><tr><td>Нийт</td>${CLS.map(k => `<td>${n[k]}</td>`).join('')}<td>${n.total}</td></tr></tfoot></table></div>
+  ${foalRows.length ? `<h3>Төл бойжилт: гүү бүрээс унага авсан эсэх</h3>
+  <div class="scroll"><table><thead><tr><th>Азарга</th><th>Гүү</th><th>Унагалсан</th><th>Сувай</th><th>Хүлээгдэж буй</th><th>Гарц</th></tr></thead>
+  <tbody>${foalRows.map(r => `<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td>${cell(r[3])}${cell(r[1] - r[2] - r[3])}<td>${pct(r[2], r[1])}%<span class="pct"><i style="width:${pct(r[2], r[1])}%"></i></span></td></tr>`).join('')}</tbody>
+  <tfoot><tr><td>Нийт</td><td>${ft[0]}</td><td>${ft[1]}</td><td>${ft[2]}</td><td>${ft[0] - ft[1] - ft[2]}</td><td>${pct(ft[1], ft[0])}%</td></tr></tfoot></table></div>` : ''}
+  <h3>Насны бүлгээр</h3>
+  <div class="scroll"><table><thead><tr><th>Нас</th><th>Эр</th><th>Эм</th><th>Нийт</th></tr></thead><tbody>${[0, 1, 2, 3, 4, 5].map(a => { const l = live.filter(h => Math.min(age(h), 5) === a); const m = l.filter(h => h.sex === 'm').length; return `<tr><td>${a < 5 ? cap(AGES[a]) + ' (' + (a + 1) + ' дэх жил)' : 'Их нас (5+)'}</td>${cell(m)}${cell(l.length - m)}<td><b>${l.length}</b></td></tr>`; }).join('')}</tbody></table></div>
+  <h3>Хорогдол, зарлага (${gone.length})</h3>
+  ${gone.length ? `<div class="scroll"><table><thead><tr><th>Адуу</th><th>Ангилал</th><th>Төлөв</th></tr></thead><tbody>${gone.map(h => `<tr><td><button class="lnk" data-open="${esc(h.id)}">${esc(nm(h))}</button>${h.note ? `<br><span class="mut">${esc(h.note)}</span>` : ''}</td><td>${esc(label(h, st.Y - 1 < +h.birthYear ? st.Y : st.Y))}</td><td>${esc(STATUS[h.status] || '')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mut">Энэ онд хорогдол, зарлага бүртгэгдээгүй.</p>'}
+  ${demoBar()}`;
 }
 
+/* Бүх адуу */
+function vList() {
+  if (!S.horses.size) return vStuds();
+  const q = st.q.trim().toLowerCase();
+  const rows = all().filter(h => st.fs === 'all' || (st.fs === 'alive' ? existsAt(h) : !existsAt(h) && +h.birthYear <= st.Y))
+    .filter(h => !st.fc || cls(h) === st.fc)
+    .filter(h => !q || [h.name, h.color, h.mark, h.note, label(h), nm(H(h.herdId))].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => (a.birthYear - b.birthYear) || cmp(a, b));
+  listRows = rows;
+  return `<div class="head"><h2>Бүх адуу <span class="mut" style="font-size:20px">${rows.length}</span></h2><button class="btn gold" data-act="new">+ Адуу нэмэх</button></div>
+  <div class="tools"><input id="q" type="search" placeholder="Нэр, зүс, тамга, азаргаар хайх" value="${esc(st.q)}" aria-label="Хайх">
+  <select id="fc" aria-label="Ангилал"><option value="">Бүх ангилал</option>${CLS.map(c => `<option ${st.fc === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+  <select id="fs" aria-label="Төлөв"><option value="alive" ${st.fs === 'alive' ? 'selected' : ''}>Одоо байгаа</option><option value="gone" ${st.fs === 'gone' ? 'selected' : ''}>Хорогдсон, зарсан</option><option value="all" ${st.fs === 'all' ? 'selected' : ''}>Бүгд</option></select></div>
+  <div class="list" id="list">${rows.map(h => `<button class="row ${existsAt(h) ? '' : 'gone'}" data-open="${esc(h.id)}"><img class="ph" src="${esc(photo(h))}" alt=""><span class="sx ${h.sex}" title="${sexOf(h)}"></span><span style="flex:1"><span class="hn" style="display:block">${esc(nm(h))}</span><span class="lab">${esc(label(h))} · ${esc(h.birthYear)} он${h.color ? ' · ' + esc(h.color) : ''}${H(h.herdId) && h.herdId !== h.id ? ' · ' + esc(nm(H(h.herdId))) : ''}${existsAt(h) ? '' : ' · ' + esc(STATUS[h.status] || '')}</span></span></button>`).join('') || '<p class="mut">Олдсонгүй.</p>'}</div>`;
+}
+
+/* One horse */
 function pn(h, role) {
   if (!h) return `<div class="pn u">${role}: тодорхойгүй</div>`;
   return `<div class="pn" data-open="${esc(h.id)}"><img class="ph s" src="${esc(photo(h))}" alt="" style="width:30px;height:30px"><span>${esc(nm(h))}<br><span class="s">${role} · ${esc(h.birthYear || '')}</span></span></div>`;
 }
 function vDetail(h) {
   const m = H(h.motherId), f = H(h.fatherId), herd = H(h.herdId);
-  const ph = h.photos || [];
-  const ch = kids(h.id);
-  const byYear = {}; ch.forEach(k => (byYear[k.birthYear] ||= []).push(k));
+  const ph = h.photos || [], ch = kids(h.id);
   const isMare = h.sex === 'f' && age(h) >= 3;
   return `<button class="back" data-act="back">‹ Буцах</button>
   <div class="det"><div>
-   <div class="gal" id="gal">${ph.length ? ph.map(p => `<div><img src="${esc(url(p))}" alt="${esc(nm(h))}"></div>`).join('') : `<div><div class="ph0"><img src="${esc(photo(h))}" alt="" style="width:40%;height:auto;border-radius:20px"></div></div>`}</div>
+   <div class="gal" id="gal">${ph.length ? ph.map(p => `<div><img src="${esc(url(p))}" alt="${esc(nm(h))}"></div>`).join('') : `<div><div class="ph0"><img src="${esc(photo(h))}" alt="" style="width:45%;height:auto;border-radius:20px"></div></div>`}</div>
    <div class="galbar">${ph.length > 1 ? `<div class="thumbs">${ph.map((p, i) => `<img src="${esc(url(p))}" alt="" class="${i ? '' : 'main'}" data-act="thumb" data-i="${i}">`).join('')}</div>` : ''}
-   ${S.canPhoto ? `<label class="sm pri" style="display:inline-flex;align-items:center;cursor:pointer">+ Зураг<input type="file" accept="image/*" multiple hidden data-act="addphoto" data-id="${esc(h.id)}"></label>` : ''}
-   ${ph.length > 1 ? `<button class="sm" data-act="mainphoto" data-id="${esc(h.id)}">Харагдаж буйг үндсэн болгох</button>` : ''}
-   ${ph.length ? `<button class="sm bad" data-act="delphoto" data-id="${esc(h.id)}">Энэ зургийг устгах</button>` : ''}</div>
+   ${S.canPhoto ? `<label class="btn s pri" style="cursor:pointer">+ Зураг<input type="file" accept="image/*" multiple hidden data-act="addphoto" data-id="${esc(h.id)}"></label>` : ''}
+   ${ph.length > 1 ? `<button class="btn s" data-act="mainphoto" data-id="${esc(h.id)}">Харагдаж буйг үндсэн болгох</button>` : ''}
+   ${ph.length ? `<button class="btn s bad" data-act="delphoto" data-id="${esc(h.id)}">Энэ зургийг устгах</button>` : ''}</div>
   </div><div>
-   <h2 style="margin-bottom:4px">${esc(nm(h))} <span class="sx ${h.sex}" title="${sexOf(h)}"></span></h2>
-   <div class="lab" style="font-size:17px">${esc(label(h))}${existsAt(h) ? '' : ` · <span class="tag no">${esc(STATUS[h.status] || '')} ${esc(h.statusYear || '')}</span>`}</div>
+   <h2 style="margin-bottom:4px">${esc(nm(h))} <span class="sx ${h.sex}"></span></h2>
+   <div class="lab" style="font-size:18px">${esc(label(h))}${existsAt(h) ? '' : ` · <span class="tag no">${esc(STATUS[h.status] || '')} ${esc(h.statusYear || '')}</span>`}</div>
    <dl class="facts">
-    <dt>Хүйс</dt><dd>${sexOf(h)}${h.sex === 'm' ? (h.gelded ? ', агталсан' : ', азарга (засаагүй)') : ''}</dd>
+    <dt>Хүйс</dt><dd>${sexOf(h)}${h.sex === 'm' ? (h.gelded ? ', агталсан' : ', засаагүй') : ''}</dd>
     <dt>Төрсөн он</dt><dd>${esc(h.birthYear)} (${age(h)} нас)</dd>
     ${h.color ? `<dt>Зүс</dt><dd>${esc(h.color)}</dd>` : ''}
     <dt>Эх</dt><dd>${m ? `<button class="lnk" data-open="${esc(m.id)}">${esc(nm(m))}</button>` : 'тодорхойгүй'}</dd>
     <dt>Эцэг</dt><dd>${f ? `<button class="lnk" data-open="${esc(f.id)}">${esc(nm(f))}</button>` : 'тодорхойгүй'}</dd>
-    ${isHead(h) ? `<dt>Сүрэг</dt><dd>Өөрийн сүрэгтэй азарга</dd>` : `<dt>Сүрэг</dt><dd>${herd ? `<button class="lnk" data-open="${esc(herd.id)}">${esc(nm(herd))}</button>` : 'сүрэггүй'}</dd>`}
+    ${isHead(h) ? `<dt>Сүрэг</dt><dd><button class="lnk" data-herd="${esc(h.id)}">Өөрийн сүрэг (${members(h).length})</button></dd>` : `<dt>Сүрэг</dt><dd>${herd ? `<button class="lnk" data-herd="${esc(herd.id)}">${esc(nm(herd))}</button>` : 'сүрэгт хамаарахгүй'}</dd>`}
     ${h.mark ? `<dt>Тамга, им</dt><dd>${esc(h.mark)}</dd>` : ''}
-    ${h.note ? `<dt>Тэмдэглэл</dt><dd style="white-space:pre-wrap">${esc(h.note)}</dd>` : ''}
+    ${h.note ? `<dt>Тэмдэглэл</dt><dd style="white-space:pre-wrap;font-weight:400">${esc(h.note)}</dd>` : ''}
    </dl>
-   <div class="acts" style="justify-content:flex-start">
-    <button class="sm pri" data-act="edit" data-id="${esc(h.id)}">Засах</button>
-    ${isMare ? `<button class="sm gold" data-act="foal" data-id="${esc(h.id)}">Унага бүртгэх</button>` : ''}
-    ${ch.length ? `<button class="sm" data-act="tree" data-id="${esc(h.id)}">Урагийн мод</button>` : ''}
-    <button class="sm bad" data-act="del" data-id="${esc(h.id)}">Устгах</button>
+   <div class="acts">
+    <button class="btn pri" data-act="edit" data-id="${esc(h.id)}">Засах</button>
+    ${isMare ? `<button class="btn gold" data-act="foal" data-id="${esc(h.id)}">+ Унага бүртгэх</button>` : ''}
+    <button class="btn bad" data-act="del" data-id="${esc(h.id)}">Устгах</button>
    </div>
   </div></div>
-  <h3>Удам (эх, эцэг, өвөг)</h3>
-  <div class="ped">
-   <div class="col">${pn(h, 'өөрөө')}</div>
-   <div class="col">${pn(f, 'эцэг')}${pn(m, 'эх')}</div>
-   <div class="col">${pn(f && H(f.fatherId), 'эцгийн эцэг')}${pn(f && H(f.motherId), 'эцгийн эх')}${pn(m && H(m.fatherId), 'эхийн эцэг')}${pn(m && H(m.motherId), 'эхийн эх')}</div>
-  </div>
+  <h3>Удам: эцэг, эх, өвөг</h3>
+  <div class="ped"><div class="col">${pn(h, 'өөрөө')}</div><div class="col">${pn(f, 'эцэг')}${pn(m, 'эх')}</div>
+   <div class="col">${pn(f && H(f.fatherId), 'эцгийн эцэг')}${pn(f && H(f.motherId), 'эцгийн эх')}${pn(m && H(m.fatherId), 'эхийн эцэг')}${pn(m && H(m.motherId), 'эхийн эх')}</div></div>
   <h3>Үр төл (${ch.length})</h3>
-  ${ch.length ? Object.keys(byYear).sort().map(y => `<div class="sum"><b style="min-width:3em">${y}</b>${byYear[y].map(k => `<span class="chip ${+y === st.Y ? 'foal' : ''}" data-open="${esc(k.id)}"><img src="${esc(photo(k))}" alt="">${esc(nm(k))} <span class="mut">${esc(label(k))}</span></span>`).join('')}</div>`).join('') : '<p class="mut">Бүртгэгдсэн үр төл алга.</p>'}
-  ${h.sex === 'f' && (h.barren || []).length ? `<p class="mut">Сувайрсан он: ${(h.barren || []).sort().join(', ')}</p>` : ''}`;
+  ${ch.length ? byYear(ch) : '<p class="mut">Бүртгэгдсэн үр төл алга.</p>'}
+  ${h.sex === 'f' && (h.barren || []).length ? `<p class="mut">Сувайрсан он: ${[...h.barren].sort().join(', ')}</p>` : ''}`;
 }
 
 /* ---------- form ---------- */
-let draft = null, newPhotos = [];
-function openForm(h, preset = {}) {
-  draft = h ? {...h} : {id:'', name:'', sex:'f', gelded:false, birthYear:st.Y, color:'', motherId:'', fatherId:'', herdId:'', mark:'', note:'', status:'alive', statusYear:'', photos:[], ...preset};
+let draft = null, newPhotos = [], formKind = '';
+function openForm(h, preset = {}, kind = '') {
+  formKind = kind;
+  draft = h ? {...h} : {id:'', name:'', sex:'f', gelded:false, stallion:false, birthYear:st.Y, color:'', motherId:'', fatherId:'', herdId:'', mark:'', note:'', status:'alive', statusYear:'', photos:[], ...preset};
   newPhotos = [];
-  const females = all().filter(x => x.sex === 'f' && x.id !== draft.id).sort((a, b) => cmp(a,b));
-  const males = all().filter(x => x.sex === 'm' && x.id !== draft.id).sort((a, b) => cmp(a,b));
+  const females = all().filter(x => x.sex === 'f' && x.id !== draft.id).sort(cmp);
+  const males = all().filter(x => x.sex === 'm' && x.id !== draft.id).sort(cmp);
   const opt = (arr, v) => `<option value="">— тодорхойгүй —</option>` + arr.map(x => `<option value="${esc(x.id)}" ${x.id === v ? 'selected' : ''}>${esc(nm(x))} · ${esc(x.birthYear)}${x.color ? ' · ' + esc(x.color) : ''}</option>`).join('');
   const hd = all().filter(isStud).sort(cmp).filter(x => x.id !== draft.id);
   if (draft.herdId && !hd.some(x => x.id === draft.herdId) && H(draft.herdId)) hd.push(H(draft.herdId));
-  $('sheet').innerHTML = `<h2>${h ? 'Засах: ' + esc(nm(h)) : preset.motherId ? 'Унага бүртгэх' : 'Адуу нэмэх'}</h2>
-  <form id="form" class="frm" autocomplete="off">
-   <label class="full">Нэр эсвэл ялгах тэмдэг<input id="f_name" value="${esc(draft.name)}" placeholder="жишээ: Хээр халзан гүү"></label>
-   <div class="full"><div class="seg"><label><input type="radio" name="sex" value="f" ${draft.sex === 'f' ? 'checked' : ''}> Эм</label><label><input type="radio" name="sex" value="m" ${draft.sex === 'm' ? 'checked' : ''}> Эр</label><label id="gl" style="${draft.sex === 'm' ? '' : 'display:none'}"><input type="checkbox" id="f_gelded" ${draft.gelded ? 'checked' : ''}> Агталсан</label></div></div>
+  const herd = H(draft.herdId), mom = H(draft.motherId);
+  const title = h ? 'Засах: ' + esc(nm(h)) : kind === 'stud' ? 'Азарга бүртгэх' : kind === 'foal' ? 'Унага бүртгэх' : kind === 'mare' ? 'Гүү нэмэх' : 'Адуу нэмэх';
+  const ctx = kind === 'foal' && mom ? `<div class="ctx full">Эх: <b>${esc(nm(mom))}</b>${herd ? ` · Эцэг: <b>${esc(nm(herd))}</b>` : ''}</div>` : (kind === 'mare' || kind === 'other') && herd ? `<div class="ctx full"><b>${esc(nm(herd))}</b> азаргын сүрэгт бүртгэнэ</div>` : '';
+  const showSex = kind !== 'stud' && kind !== 'mare';
+  $('sheet').innerHTML = `<h2>${title}</h2>
+  <form id="form" class="frm" autocomplete="off">${ctx}
+   <label class="full">Нэр эсвэл ялгах тэмдэг<input id="f_name" value="${esc(draft.name)}" placeholder="${kind === 'foal' ? 'хоосон орхивол зүс, оноор нэрлэнэ' : 'жишээ: Хээр халзан гүү'}"></label>
+   <div class="full" style="${showSex ? '' : 'display:none'}"><div class="seg"><label><input type="radio" name="sex" value="f" ${draft.sex === 'f' ? 'checked' : ''}> Эм</label><label><input type="radio" name="sex" value="m" ${draft.sex === 'm' ? 'checked' : ''}> Эр</label><label id="gl" style="${draft.sex === 'm' && kind !== 'foal' ? '' : 'display:none'}"><input type="checkbox" id="f_gelded" ${draft.gelded ? 'checked' : ''}> Агталсан</label></div></div>
    <label>Төрсөн он<input id="f_by" type="number" inputmode="numeric" min="1980" max="${NOW + 1}" value="${esc(draft.birthYear)}" required></label>
    <label>Зүс<input id="f_color" list="colors" value="${esc(draft.color)}" placeholder="хээр, зээрд…"></label>
+   <details class="full" ${h || kind === '' ? 'open' : ''}><summary class="mut" style="cursor:pointer;min-height:36px">Эх, эцэг, сүрэг, тамга, төлөв</summary><div class="frm" style="margin-top:10px">
    <label>Эх (гүү)<select id="f_mother">${opt(females, draft.motherId)}</select></label>
    <label>Эцэг (азарга)<select id="f_father">${opt(males, draft.fatherId)}</select></label>
-   <label class="full">Аль азаргын сүрэгт явдаг<select id="f_herd"><option value="">— сүрэггүй —</option>${hd.map(x => `<option value="${esc(x.id)}" ${x.id === draft.herdId ? 'selected' : ''}>${esc(nm(x))}</option>`).join('')}</select></label>
+   <label class="full" style="${kind === 'stud' || (h && isHead(h)) ? 'display:none' : ''}">Аль азаргын сүрэгт явдаг<select id="f_herd"><option value="">— сүрэгт хамаарахгүй —</option>${hd.map(x => `<option value="${esc(x.id)}" ${x.id === draft.herdId ? 'selected' : ''}>${esc(nm(x))}</option>`).join('')}</select></label>
    <label>Тамга, им<input id="f_mark" value="${esc(draft.mark)}"></label>
    <label>Төлөв<select id="f_status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${draft.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
    <label id="syl" style="${draft.status === 'alive' ? 'display:none' : ''}">Аль онд<input id="f_sy" type="number" inputmode="numeric" value="${esc(draft.statusYear || st.Y)}"></label>
-   <label class="full">Тэмдэглэл<textarea id="f_note" rows="2">${esc(draft.note)}</textarea></label>
+   <label class="full">Тэмдэглэл<textarea id="f_note" rows="2">${esc(draft.note)}</textarea></label></div></details>
    ${!h && S.canPhoto ? `<label class="full">Зураг<input id="f_photo" type="file" accept="image/*" multiple></label><div class="prev full" id="prev"></div>` : ''}
    <datalist id="colors">${COLORS.map(c => `<option value="${c}">`).join('')}</datalist>
-   <div class="acts full"><button type="button" class="sm" data-act="close">Болих</button>${h ? '' : '<button type="button" class="sm" data-act="savenext">Хадгалаад дараагийнх</button>'}<button type="submit" class="sm pri">Хадгалах</button></div>
+   <div class="acts r full"><button type="button" class="btn" data-act="close">Болих</button>${h || kind === 'stud' ? '' : `<button type="button" class="btn" data-act="savenext">Хадгалаад ${kind === 'mare' ? 'дараагийн гүү' : 'дараагийнх'}</button>`}<button type="submit" class="btn pri">Хадгалах</button></div>
   </form>`;
   $('modal').classList.add('on');
   setTimeout(() => $('f_name').focus(), 50);
@@ -486,24 +540,24 @@ function readForm() {
   const g = i => $(i) ? $(i).value.trim() : '';
   const sex = (document.querySelector('#form input[name=sex]:checked') || {}).value || 'f';
   return {...draft, name:g('f_name'), sex, gelded:sex === 'm' && !!($('f_gelded') && $('f_gelded').checked), birthYear:+g('f_by') || st.Y, color:g('f_color'),
-    motherId:g('f_mother'), fatherId:g('f_father'), herdId:g('f_herd'), mark:g('f_mark'), status:g('f_status') || 'alive',
+    motherId:g('f_mother'), fatherId:g('f_father'), herdId:formKind === 'stud' ? '' : g('f_herd'), mark:g('f_mark'), status:g('f_status') || 'alive',
     statusYear:g('f_status') === 'alive' ? '' : (+g('f_sy') || st.Y), note:$('f_note') ? $('f_note').value : ''};
 }
 async function submit(next) {
   const h = readForm();
   if (!h.id) { h.id = rid(); h.created = Date.now(); }
   if (h.fatherId === h.id || h.motherId === h.id) return toast('Адуу өөрийнхөө эх, эцэг байж болохгүй.');
+  if (!h.name && formKind === 'foal') h.name = cap(h.color || 'унага') + ' ' + h.birthYear;
+  if (formKind === 'stud') { h.stallion = true; h.sex = 'm'; h.gelded = false; }
   h.photos = [...(h.photos || []), ...newPhotos];
   const btns = document.querySelectorAll('#form button'); btns.forEach(b => b.disabled = true);
   try { await save(h); } catch (e) { btns.forEach(b => b.disabled = false); return; }
   toast('Хадгаллаа: ' + nm(h));
-  if (next) { const p = {sex:h.sex, birthYear:h.birthYear, herdId:h.herdId, motherId:'', fatherId:h.motherId ? h.fatherId : ''}; openForm(null, p); }
-  else { closeForm(); if (!st.detail) render(); }
+  const kind = formKind;
+  if (next) openForm(null, {sex:h.sex, birthYear:kind === 'mare' ? h.birthYear : h.birthYear, herdId:h.herdId, fatherId:kind === 'foal' ? h.fatherId : ''}, kind === 'foal' ? 'other' : kind);
+  else { closeForm(); if (kind === 'stud') { st.view = 'azarga'; st.herd = h.id; } render(); }
 }
-async function foal(mareId) {
-  const m = H(mareId); if (!m) return;
-  openForm(null, {motherId:m.id, fatherId:m.herdId || '', herdId:m.herdId || '', birthYear:st.Y, sex:'f'});
-}
+function foal(mareId) { const m = H(mareId); if (m) openForm(null, {motherId:m.id, fatherId:m.herdId || '', herdId:m.herdId || '', birthYear:st.Y, sex:'f'}, 'foal'); }
 
 /* ---------- demo data ---------- */
 let busy = false;
@@ -513,10 +567,10 @@ async function makeDemo() {
   const cap = s => s[0].toUpperCase() + s.slice(1);
   const Y = NOW, out = [];
   const mk = o => { const h = {id:rid() + out.length, name:'', sex:'f', gelded:false, color:'', motherId:'', fatherId:'', herdId:'', mark:'', note:'', status:'alive', statusYear:'', photos:[], barren:[], demo:true, created:Date.now(), ...o}; out.push(h); return h; };
-  const A = mk({name:'Хүрэн азарга', sex:'m', birthYear:Y - 10, color:'хүрэн'});
+  const A = mk({name:'Хүрэн азарга', sex:'m', stallion:true, birthYear:Y - 10, color:'хүрэн'});
   const MC = ['хээр','зээрд','хар','цагаан','бор','хонгор','шарга','саарал','хүрэн','улаан','халтар','цавьдар','хул','хээр халзан','хар халзан'];
   const mA = MC.map((c, i) => mk({name:cap(c) + ' гүү', birthYear:Y - 5 - (i * 7) % 10, color:c, herdId:A.id}));
-  const B = mk({name:'Саарал азарга', sex:'m', birthYear:Y - 8, color:'саарал'});
+  const B = mk({name:'Саарал азарга', sex:'m', stallion:true, birthYear:Y - 8, color:'саарал'});
   const mB = ['бор алаг','зээрд','хээр'].map((c, i) => mk({name:cap(c) + ' гүү', birthYear:Y - 9 + i, color:c, herdId:B.id}));
   ['шарга','хонгор','хар'].forEach((c, i) => mB.push(mk({name:cap(c) + ' охин', birthYear:Y - 6, color:c, motherId:mA[i].id, fatherId:A.id, herdId:B.id, note:'Хүрэн азаргын охин, Саарал азаргын сүрэгт шилжүүлсэн'})));
   ['хар','хээр','зээрд'].forEach((c, i) => mk({name:cap(c) + ' морь', sex:'m', gelded:true, birthYear:Y - 6 - i, color:c, note:'Унаганы морь'}));
@@ -537,23 +591,25 @@ async function makeDemo() {
   busy = false; render(); toast(`${i} адуу бүхий туршилтын бүртгэл үүслээ`);
 }
 
+
+
 /* ---------- confirm dialog ---------- */
 function ask(text, yes) {
-  $('sheet').innerHTML = `<h2>Итгэлтэй байна уу?</h2><p>${esc(text)}</p><div class="acts"><button class="sm" data-act="close">Болих</button><button class="sm pri" id="yes" style="background:var(--bad);border-color:var(--bad)">Тийм, устга</button></div>`;
+  $('sheet').innerHTML = `<h2>Итгэлтэй байна уу?</h2><p>${esc(text)}</p><div class="acts r"><button class="btn" data-act="close">Болих</button><button class="btn pri" id="yes" style="background:var(--bad)">Тийм, устга</button></div>`;
   $('modal').classList.add('on');
   $('yes').onclick = async () => { $('yes').disabled = true; await yes(); $('modal').classList.remove('on'); };
 }
 
 /* ---------- events ---------- */
-function go(v) { st.view = v; st.detail = null; render(); scrollTo(0, 0); }
+const VIEWS = ['azarga', 'toollogo', 'aduu'];
+function go(v) { st.view = v; st.detail = null; st.herd = null; render(); scrollTo(0, 0); }
 function openH(id) { if (!H(id)) return; st.detail = id; render(); scrollTo(0, 0); }
-addEventListener('hashchange', () => { const v = location.hash.slice(1); if (['toolgo', 'sureg', 'aduu', 'urag'].includes(v)) go(v); });
+function openHerd(id) { st.view = 'azarga'; st.herd = id; st.detail = null; st.tree = false; if (location.hash !== '#azarga') history.replaceState(null, '', '#azarga'); render(); scrollTo(0, 0); }
+addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v)) go(v); });
 $('nav').addEventListener('click', e => { const a = e.target.closest('a'); if (a && location.hash === '#' + a.dataset.v) { e.preventDefault(); go(a.dataset.v); } });
-$('addBtn').onclick = () => openForm(null);
 $('year').onchange = e => { st.Y = +e.target.value; render(); };
 $('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeForm(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('modal').classList.contains('on')) closeForm(); });
-
 document.addEventListener('submit', e => { if (e.target.id === 'form') { e.preventDefault(); submit(false); } });
 document.addEventListener('input', e => {
   const t = e.target;
@@ -563,8 +619,7 @@ document.addEventListener('change', async e => {
   const t = e.target;
   if (t.id === 'fc') { st.fc = t.value; render(); }
   if (t.id === 'fs') { st.fs = t.value; render(); }
-  if (t.id === 'root') { st.root = t.value; render(); }
-  if (t.name === 'sex') $('gl').style.display = t.value === 'm' ? '' : 'none';
+  if (t.name === 'sex') $('gl').style.display = t.value === 'm' && formKind !== 'foal' ? '' : 'none';
   if (t.id === 'f_status') $('syl').style.display = t.value === 'alive' ? 'none' : '';
   if (t.id === 'f_mother') { const m = H(t.value); if (m) { if (!$('f_father').value && H(m.herdId)) $('f_father').value = m.herdId; if (!$('f_herd').value && m.herdId) $('f_herd').value = m.herdId; } }
   if (t.id === 'f_photo') {
@@ -580,47 +635,54 @@ document.addEventListener('change', async e => {
 });
 const galIndex = () => { const g = $('gal'); return g ? Math.round(g.scrollLeft / Math.max(1, g.clientWidth)) : 0; };
 document.addEventListener('click', async e => {
-  const o = e.target.closest('[data-open]'), a = e.target.closest('[data-act]');
+  const a = e.target.closest('[data-act]'), hb = e.target.closest('[data-herd]'), o = e.target.closest('[data-open]');
   if (a) {
     const act = a.dataset.act, id = a.dataset.id, h = H(id);
-    if (act === 'new') { e.preventDefault(); return openForm(null, {herdId:a.dataset.herd || '', sex:a.dataset.sex || 'f', birthYear:a.dataset.herd ? st.Y - 6 : st.Y}); }
+    if (act === 'addphoto') return;
+    if (act === 'new') return openForm(null, {sex:'f', birthYear:st.Y - 5});
+    if (act === 'newstud') return openForm(null, {sex:'m', stallion:true, birthYear:st.Y - 6}, 'stud');
+    if (act === 'newmare') return openForm(null, {sex:'f', herdId:id, birthYear:st.Y - 6}, 'mare');
+    if (act === 'newother') return openForm(null, {sex:'f', herdId:id, fatherId:id, birthYear:st.Y - 1}, 'other');
     if (act === 'close') return closeForm();
-    if (act === 'demo') { a.disabled = true; return makeDemo(); }
-    if (act === 'undemo') { const d = all().filter(x => x.demo); return ask(`Туршилтын ${d.length} адууг устгах уу? Таны өөрөө нэмсэн адуу үлдэнэ.`, async () => { busy = true; let i = 0; for (const x of d) { await remove(x.id); if (++i % 10 === 0) toast(`Устгаж байна… ${i}/${d.length}`); } busy = false; render(); toast('Туршилтын өгөгдлийг устгалаа'); }); }
     if (act === 'savenext') return submit(true);
+    if (act === 'home') return go('azarga');
     if (act === 'back') { st.detail = null; render(); return; }
+    if (act === 'print') { try { print(); } catch (x) {} return; }
+    if (act === 'tree') { st.tree = !st.tree; render(); return; }
     if (act === 'edit' && h) return openForm(h);
     if (act === 'foal') return foal(id);
-    if (act === 'tree') { st.root = id; location.hash = 'urag'; go('urag'); return; }
-    if (act === 'tog') { const ul = a.nextElementSibling; const hid = ul.style.display === 'none'; ul.style.display = hid ? '' : 'none'; a.textContent = hid ? '▾' : '▸'; return; }
+    if (act === 'demo') { a.disabled = true; return makeDemo(); }
+    if (act === 'undemo') { const d = all().filter(x => x.demo); return ask(`Туршилтын ${d.length} адууг устгах уу? Таны өөрөө нэмсэн адуу үлдэнэ.`, async () => { busy = true; let i = 0; for (const x of d) { await remove(x.id); if (++i % 10 === 0) toast(`Устгаж байна… ${i}/${d.length}`); } busy = false; st.herd = null; render(); toast('Туршилтын өгөгдлийг устгалаа'); }); }
     if (act === 'barren' && h) { const b = new Set(h.barren || []); b.has(st.Y) ? b.delete(st.Y) : b.add(st.Y); await save({...h, barren:[...b]}); return; }
     if (act === 'thumb') { const g = $('gal'); g.scrollTo({left:g.clientWidth * +a.dataset.i}); return; }
     if (act === 'mainphoto' && h) { const i = galIndex(); const p = [...h.photos]; const [x] = p.splice(i, 1); p.unshift(x); await save({...h, photos:p}); return; }
     if (act === 'delphoto' && h) { const i = galIndex(); const pid = h.photos[i]; ask('Энэ зургийг устгах уу?', async () => { await save({...h, photos:h.photos.filter(p => p !== pid)}); await dropPhoto(pid); }); return; }
     if (act === 'del' && h) {
       const ch = kids(h.id);
-      ask(`«${nm(h)}»-г бүртгэлээс бүрмөсөн устгах уу? ${ch.length ? ch.length + ' үр төлийн эх/эцэг «тодорхойгүй» болно. ' : ''}Зарсан эсвэл үхсэн бол «Засах» → «Төлөв»-өөр тэмдэглэвэл урагийн модонд үлдэнэ.`, async () => {
+      ask(`«${nm(h)}»-г бүртгэлээс бүрмөсөн устгах уу? ${ch.length ? ch.length + ' үр төлийн эх/эцэг «тодорхойгүй» болно. ' : ''}Зарсан эсвэл үхсэн бол «Засах» → «Төлөв»-өөр тэмдэглэвэл тооллого, үр удамд зөв харагдана.`, async () => {
         for (const k of ch) await save({...k, motherId:k.motherId === h.id ? '' : k.motherId, fatherId:k.fatherId === h.id ? '' : k.fatherId});
         for (const k of all().filter(x => x.herdId === h.id)) await save({...k, herdId:''});
-        await remove(h.id); st.detail = null; render(); toast('Устгалаа');
+        await remove(h.id); st.detail = null; if (st.herd === h.id) st.herd = null; render(); toast('Устгалаа');
       });
       return;
     }
+    return;
   }
-  if (o && !e.target.closest('[data-act]')) openH(o.dataset.open);
+  if (hb) return openHerd(hb.dataset.herd);
+  if (o) openH(o.dataset.open);
 });
-addEventListener('claude:export', e => e.detail.setRows('#list', listRows.map(h => ({'Нэр':nm(h), 'Хүйс':sexOf(h), 'Ангилал':label(h), 'Төрсөн он':h.birthYear, 'Зүс':h.color || '', 'Эх':nm(H(h.motherId)), 'Эцэг':nm(H(h.fatherId)), 'Сүрэг':nm(H(h.herdId)), 'Төлөв':STATUS[h.status] || ''}))));
+addEventListener('claude:export', e => e.detail.setRows('#list', listRows.map(h => ({'Нэр':nm(h), 'Хүйс':sexOf(h), 'Ангилал':label(h), 'Төрсөн он':h.birthYear, 'Зүс':h.color || '', 'Эх':nm(H(h.motherId)), 'Эцэг':nm(H(h.fatherId)), 'Азарга':nm(H(h.herdId)), 'Төлөв':STATUS[h.status] || ''}))));
 
 /* keep place across page updates */
 const hot = window.claude && claude.hot;
-if (hot) hot.snapshot(() => ({view:st.view, detail:st.detail, root:st.root, q:st.q, Y:st.Y, form:draft && $('form') ? readForm() : null, newPhotos}));
+if (hot) hot.snapshot(() => ({view:st.view, herd:st.herd, detail:st.detail, q:st.q, Y:st.Y, kind:formKind, form:draft && $('form') ? readForm() : null, newPhotos}));
 function start(d) {
   d = d || {};
   const hv = location.hash.slice(1);
-  st.view = ['toolgo', 'sureg', 'aduu', 'urag'].includes(hv) ? hv : (d.view || 'toolgo');
-  Object.assign(st, {detail:d.detail || null, root:d.root || '', q:d.q || '', Y:d.Y || NOW});
+  st.view = VIEWS.includes(hv) ? hv : (d.view || 'azarga');
+  Object.assign(st, {herd:d.herd || null, detail:d.detail || null, q:d.q || '', Y:d.Y || NOW});
   render();
-  boot().then(() => { if (d.form) { const wait = setInterval(() => { if (S.loaded) { clearInterval(wait); openForm(d.form.id && H(d.form.id) ? H(d.form.id) : null, d.form); newPhotos = d.newPhotos || []; } }, 200); } });
+  boot().then(() => { if (d.form) { const wait = setInterval(() => { if (S.loaded) { clearInterval(wait); openForm(d.form.id && H(d.form.id) ? H(d.form.id) : null, d.form, d.kind || ''); newPhotos = d.newPhotos || []; } }, 200); } });
 }
 hot && hot.ready ? hot.ready(start) : start(hot && hot.data || {});
 }
